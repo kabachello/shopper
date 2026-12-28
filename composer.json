@@ -1,0 +1,22 @@
+{
+    "name": "kabachello/shopper",
+    "require": {
+        "exface/core": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "\\kabachello\\Shopper\\": ""
+        },
+        "exclude-from-classmap": [
+            "/Config/",
+            "/Translations/",
+            "/Model/"
+        ]
+    },
+    "extra": {
+        "app": {
+            "app_uid": "0x11f2aba728baaa4caba7025041000001",
+            "app_alias": "kabachello.Shopper"
+        }
+    }
+}
