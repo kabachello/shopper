@@ -199,9 +199,11 @@ Not quite clear, how to deduplicate them in case of multiple sources? Maybe just
 
 Local extract of important information from a real shop ad. 
 
-- project_id - required, because manual shop offers have no offer source
-- offer_source_id - empty for manually created shop offers
 - shop_id
+- project_id
+- offer_source_id
+- created_by_flow_run_uid - UID of the flow run that created this shop offer
+- modified_by_flow_run_uid - UID of the flow run that last updated this shop offer
 - ad_no - local identifier of the ad in the concrete shop. Not necessarily unique! If the ad changes substantially, we will create a new shop offer with the same id
 - url
 - price
@@ -239,7 +241,7 @@ Table `offer_conversations`:
 - offer_id
 - ai_conversation_id
 
-### Message
+### Offer message
 
 In the message table we will save all communication with shops and sellers. 
 
@@ -340,7 +342,7 @@ The next step from `shop_offer` to `offer` will use and AI agent to
 2. fill requirements from ad description and metadata. 
 3. Find the product model or create a new one
 
-The corresponding ETL prototype will be `OfferAiEnrichment`. It will handle shop offers with `offer constructed <= state < requirements analysed`
+The corresponding ETL prototype will be `OfferAiEnrichment`. It will handle shop offers with `offer updated <= state < requirements analysed`
 
 Exclude `irrelevant` offers from further processing (e.g. criteria analysis). They still need to remain in the system to properly import source data and to re-process them over and over again. 
 
