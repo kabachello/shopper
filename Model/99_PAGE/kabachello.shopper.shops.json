@@ -1,0 +1,42 @@
+{
+    "uid": "0x11f296709143084a9670025041000001",
+    "alias_with_namespace": "kabachello.shopper.shops",
+    "menu_parent_page_selector": "0x11f2a45a7b7da47aa45a025041000001",
+    "menu_index": 2,
+    "menu_visible": true,
+    "name": "Shops",
+    "description": "Shops and market places to monitor",
+    "intro": "",
+    "replaces_page_selector": null,
+    "created_by_user_selector": "0x11eba2828d04fc0aa282025041000001",
+    "created_on": "2026-12-28 13:31:12",
+    "modified_by_user_selector": "0x11eba2828d04fc0aa282025041000001",
+    "modified_on": "2026-12-28 13:31:12",
+    "contents": {
+        "widget_type": "DataTable",
+        "object_alias": "kabachello.Shopper.shop",
+        "columns": [
+            {
+                "attribute_alias": "name"
+            },
+            {
+                "attribute_alias": "url"
+            },
+            {
+                "attribute_alias": "description"
+            }
+        ],
+        "buttons": [
+            {
+                "action_alias": "exface.Core.ShowObjectCreateDialog"
+            },
+            {
+                "action_alias": "exface.Core.ShowObjectEditDialog",
+                "bind_to_double_click": true
+            },
+            {
+                "action_alias": "exface.Core.DeleteObject"
+            }
+        ]
+    }
+}

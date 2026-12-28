@@ -1,0 +1,117 @@
+{
+    "uid": "0x11f2bd949142eea0bd94025041000001",
+    "alias_with_namespace": "kabachello.shopper.products",
+    "menu_parent_page_selector": "0x11f2a45a7b7da47aa45a025041000001",
+    "menu_index": 1,
+    "menu_visible": true,
+    "name": "Products",
+    "description": "Product categories and models with the knowledge collected by AI",
+    "intro": "",
+    "replaces_page_selector": null,
+    "created_by_user_selector": "0x11eba2828d04fc0aa282025041000001",
+    "created_on": "2026-12-28 13:31:12",
+    "modified_by_user_selector": "0x11eba2828d04fc0aa282025041000001",
+    "modified_on": "2026-12-28 13:31:12",
+    "contents": {
+        "widget_type": "SplitHorizontal",
+        "object_alias": "kabachello.Shopper.product_category",
+        "panels": [
+            {
+                "width": "30%",
+                "widgets": [
+                    {
+                        "widget_type": "DataTable",
+                        "id": "categories_table",
+                        "object_alias": "kabachello.Shopper.product_category",
+                        "caption": "Categories",
+                        "multi_select": false,
+                        "columns": [
+                            {
+                                "attribute_alias": "name"
+                            },
+                            {
+                                "attribute_alias": "description"
+                            }
+                        ],
+                        "buttons": [
+                            {
+                                "action_alias": "exface.Core.ShowObjectCreateDialog"
+                            },
+                            {
+                                "action_alias": "exface.Core.ShowObjectEditDialog",
+                                "bind_to_double_click": true
+                            },
+                            {
+                                "action_alias": "exface.Core.DeleteObject"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "widgets": [
+                    {
+                        "widget_type": "DataTable",
+                        "object_alias": "kabachello.Shopper.product_model",
+                        "caption": "Product models",
+                        "filters": [
+                            {
+                                "attribute_alias": "product_category",
+                                "value": "=categories_table!id",
+                                "comparator": "==",
+                                "hidden": true
+                            },
+                            {
+                                "attribute_alias": "project"
+                            },
+                            {
+                                "attribute_alias": "manufacturer"
+                            },
+                            {
+                                "attribute_alias": "model_name"
+                            }
+                        ],
+                        "columns": [
+                            {
+                                "attribute_alias": "label"
+                            },
+                            {
+                                "attribute_alias": "model_number"
+                            },
+                            {
+                                "attribute_alias": "manufactured_from_year"
+                            },
+                            {
+                                "attribute_alias": "manufactured_to_year"
+                            },
+                            {
+                                "attribute_alias": "relevance"
+                            },
+                            {
+                                "attribute_alias": "project__LABEL"
+                            }
+                        ],
+                        "sorters": [
+                            {
+                                "attribute_alias": "label",
+                                "direction": "asc"
+                            }
+                        ],
+                        "buttons": [
+                            {
+                                "action_alias": "exface.Core.ShowObjectCreateDialog"
+                            },
+                            {
+                                "action_alias": "exface.Core.ShowObjectEditDialog",
+                                "bind_to_double_click": true
+                            },
+                            {
+                                "action_alias": "exface.Core.DeleteObject"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

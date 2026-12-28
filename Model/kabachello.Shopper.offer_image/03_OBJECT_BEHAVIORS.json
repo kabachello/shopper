@@ -1,0 +1,113 @@
+{
+    "object_alias": "exface.Core.OBJECT_BEHAVIORS",
+    "columns": [
+        {
+            "name": "_EXPORT_SUMMARY",
+            "hidden": true,
+            "attribute_alias": "NAME"
+        },
+        {
+            "name": "CREATED_ON",
+            "attribute_alias": "CREATED_ON"
+        },
+        {
+            "name": "MODIFIED_ON",
+            "attribute_alias": "MODIFIED_ON"
+        },
+        {
+            "name": "CREATED_BY_USER",
+            "attribute_alias": "CREATED_BY_USER"
+        },
+        {
+            "name": "MODIFIED_BY_USER",
+            "attribute_alias": "MODIFIED_BY_USER"
+        },
+        {
+            "name": "UID",
+            "attribute_alias": "UID"
+        },
+        {
+            "name": "BEHAVIOR",
+            "attribute_alias": "BEHAVIOR"
+        },
+        {
+            "name": "CONFIG_UXON",
+            "attribute_alias": "CONFIG_UXON"
+        },
+        {
+            "name": "OBJECT",
+            "attribute_alias": "OBJECT"
+        },
+        {
+            "name": "APP",
+            "attribute_alias": "APP"
+        },
+        {
+            "name": "NAME",
+            "attribute_alias": "NAME"
+        },
+        {
+            "name": "DESCRIPTION",
+            "attribute_alias": "DESCRIPTION"
+        },
+        {
+            "name": "DISABLED_FLAG",
+            "attribute_alias": "DISABLED_FLAG"
+        },
+        {
+            "name": "PRIORITY",
+            "attribute_alias": "PRIORITY"
+        }
+    ],
+    "rows": [
+        {
+            "_EXPORT_SUMMARY": "Order within shop offer",
+            "CREATED_ON": "2026-12-28 12:05:37",
+            "MODIFIED_ON": "2026-12-28 12:05:37",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f2855a9c7806b8855a025041000001",
+            "BEHAVIOR": "exface/core/Behaviors/OrderingBehavior.php",
+            "CONFIG_UXON": {
+                "order_number_attribute": "sorter",
+                "order_within_attributes": [
+                    "shop_offer"
+                ],
+                "order_starts_with": 1,
+                "append_to_end": true,
+                "close_gaps": true
+            },
+            "OBJECT": "0x11f299ac0c65244499ac025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "NAME": "Order within shop offer",
+            "DESCRIPTION": "",
+            "DISABLED_FLAG": 0,
+            "PRIORITY": null
+        }
+    ],
+    "totals_rows": [],
+    "filters": {
+        "operator": "AND",
+        "base_object_alias": "exface.Core.OBJECT_BEHAVIORS",
+        "conditions": [
+            {
+                "expression": "APP",
+                "comparator": "=",
+                "value": "0x11f2aba728baaa4caba7025041000001",
+                "object_alias": "exface.Core.OBJECT_BEHAVIORS"
+            }
+        ]
+    },
+    "rows_limit": null,
+    "rows_offset": 0,
+    "sorters": [
+        {
+            "attribute_alias": "CREATED_ON",
+            "direction": "ASC"
+        },
+        {
+            "attribute_alias": "UID",
+            "direction": "ASC"
+        }
+    ]
+}

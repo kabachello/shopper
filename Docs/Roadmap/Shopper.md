@@ -132,6 +132,7 @@ While agents do deeper research, they will collect knowledge about each model he
 
 We can also collect user opinion on each model and rate it in turms of suitability. 
 
+- project_id
 - Model_number - unique identifier of model. Depends on the product ccategory and the manufacturer.  We could use `<hsn>/<tsn>` for cars but can be left empty too
 - model_name - e.g. `5008`
 - model_suffix - e.g. `EAT8 1.6 BlueHDI`

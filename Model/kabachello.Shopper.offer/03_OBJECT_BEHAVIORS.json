@@ -1,0 +1,172 @@
+{
+    "object_alias": "exface.Core.OBJECT_BEHAVIORS",
+    "columns": [
+        {
+            "name": "_EXPORT_SUMMARY",
+            "hidden": true,
+            "attribute_alias": "NAME"
+        },
+        {
+            "name": "CREATED_ON",
+            "attribute_alias": "CREATED_ON"
+        },
+        {
+            "name": "MODIFIED_ON",
+            "attribute_alias": "MODIFIED_ON"
+        },
+        {
+            "name": "CREATED_BY_USER",
+            "attribute_alias": "CREATED_BY_USER"
+        },
+        {
+            "name": "MODIFIED_BY_USER",
+            "attribute_alias": "MODIFIED_BY_USER"
+        },
+        {
+            "name": "UID",
+            "attribute_alias": "UID"
+        },
+        {
+            "name": "BEHAVIOR",
+            "attribute_alias": "BEHAVIOR"
+        },
+        {
+            "name": "CONFIG_UXON",
+            "attribute_alias": "CONFIG_UXON"
+        },
+        {
+            "name": "OBJECT",
+            "attribute_alias": "OBJECT"
+        },
+        {
+            "name": "APP",
+            "attribute_alias": "APP"
+        },
+        {
+            "name": "NAME",
+            "attribute_alias": "NAME"
+        },
+        {
+            "name": "DESCRIPTION",
+            "attribute_alias": "DESCRIPTION"
+        },
+        {
+            "name": "DISABLED_FLAG",
+            "attribute_alias": "DISABLED_FLAG"
+        },
+        {
+            "name": "PRIORITY",
+            "attribute_alias": "PRIORITY"
+        }
+    ],
+    "rows": [
+        {
+            "_EXPORT_SUMMARY": "Criteria scores",
+            "CREATED_ON": "2026-12-28 12:05:37",
+            "MODIFIED_ON": "2026-12-28 12:05:37",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f2810b9c786e6e810b025041000001",
+            "BEHAVIOR": "exface/core/Behaviors/CustomAttributesLookupBehavior.php",
+            "CONFIG_UXON": {
+                "attributes_definition": {
+                    "object_alias": "kabachello.Shopper.project_criteria"
+                },
+                "values_lookup": {
+                    "object_alias": "kabachello.Shopper.offer_score",
+                    "relation_to_behavior_object": "offer",
+                    "values_content_column": "score",
+                    "values_attribute_alias_column": "criteria__score_alias",
+                    "multiple_values_expected": false
+                }
+            },
+            "OBJECT": "0x11f2a15608734546a156025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "NAME": "Criteria scores",
+            "DESCRIPTION": "One score attribute per project criteria filled from offer_score",
+            "DISABLED_FLAG": 0,
+            "PRIORITY": null
+        },
+        {
+            "_EXPORT_SUMMARY": "Requirements stored in JSON",
+            "CREATED_ON": "2026-12-28 12:05:37",
+            "MODIFIED_ON": "2026-12-28 12:05:37",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f2979c9c784a42979c025041000001",
+            "BEHAVIOR": "exface/core/Behaviors/CustomAttributesJsonBehavior.php",
+            "CONFIG_UXON": {
+                "json_attribute_alias": "requirements_json",
+                "attributes_definition": {
+                    "object_alias": "kabachello.Shopper.project_requirement"
+                }
+            },
+            "OBJECT": "0x11f2a15608734546a156025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "NAME": "Requirements stored in JSON",
+            "DESCRIPTION": "",
+            "DISABLED_FLAG": 0,
+            "PRIORITY": null
+        },
+        {
+            "_EXPORT_SUMMARY": "AI chat in offer editor",
+            "CREATED_ON": "2026-12-28 13:28:08",
+            "MODIFIED_ON": "2026-12-28 13:28:08",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f2ae1e239debb6ae1e025041000001",
+            "BEHAVIOR": "exface/core/Behaviors/WidgetModifyingBehavior.php",
+            "CONFIG_UXON": {
+                "disabled_if_app_not_installed": "axenox.GenAI",
+                "only_for_actions": [
+                    "exface.Core.ShowObjectEditDialog"
+                ],
+                "add_sidebar": {
+                    "object_alias": "kabachello.Shopper.offer",
+                    "width": "360px",
+                    "collapsed": false,
+                    "widgets": [
+                        {
+                            "widget_type": "axenox.GenAI.AIChat",
+                            "agent_alias": "kabachello.Shopper.offer_chat",
+                            "caption": "AI assistant",
+                            "attribute_alias": "id",
+                            "intro_message": "Ask me anything about this offer - or let me draft a message to the seller."
+                        }
+                    ]
+                }
+            },
+            "OBJECT": "0x11f2a15608734546a156025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "NAME": "AI chat in offer editor",
+            "DESCRIPTION": "Adds the offer assistant as sidebar to the offer editor",
+            "DISABLED_FLAG": 0,
+            "PRIORITY": null
+        }
+    ],
+    "totals_rows": [],
+    "filters": {
+        "operator": "AND",
+        "base_object_alias": "exface.Core.OBJECT_BEHAVIORS",
+        "conditions": [
+            {
+                "expression": "APP",
+                "comparator": "=",
+                "value": "0x11f2aba728baaa4caba7025041000001",
+                "object_alias": "exface.Core.OBJECT_BEHAVIORS"
+            }
+        ]
+    },
+    "rows_limit": null,
+    "rows_offset": 0,
+    "sorters": [
+        {
+            "attribute_alias": "CREATED_ON",
+            "direction": "ASC"
+        },
+        {
+            "attribute_alias": "UID",
+            "direction": "ASC"
+        }
+    ]
+}

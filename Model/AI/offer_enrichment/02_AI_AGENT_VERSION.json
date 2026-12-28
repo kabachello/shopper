@@ -1,0 +1,284 @@
+{
+    "object_alias": "axenox.GenAI.AI_AGENT_VERSION",
+    "columns": [
+        {
+            "name": "_EXPORT_SUMMARY",
+            "hidden": true,
+            "attribute_alias": "LABEL"
+        },
+        {
+            "name": "CREATED_ON",
+            "attribute_alias": "CREATED_ON"
+        },
+        {
+            "name": "MODIFIED_ON",
+            "attribute_alias": "MODIFIED_ON"
+        },
+        {
+            "name": "CREATED_BY_USER",
+            "attribute_alias": "CREATED_BY_USER"
+        },
+        {
+            "name": "MODIFIED_BY_USER",
+            "attribute_alias": "MODIFIED_BY_USER"
+        },
+        {
+            "name": "UID",
+            "attribute_alias": "UID"
+        },
+        {
+            "name": "PROTOTYPE_CLASS",
+            "attribute_alias": "PROTOTYPE_CLASS"
+        },
+        {
+            "name": "DATA_CONNECTION_DEFAULT",
+            "attribute_alias": "DATA_CONNECTION_DEFAULT"
+        },
+        {
+            "name": "CONFIG_UXON",
+            "attribute_alias": "CONFIG_UXON"
+        },
+        {
+            "name": "VERSION",
+            "attribute_alias": "VERSION"
+        },
+        {
+            "name": "DESCRIPTION",
+            "attribute_alias": "DESCRIPTION"
+        },
+        {
+            "name": "AI_AGENT",
+            "attribute_alias": "AI_AGENT"
+        },
+        {
+            "name": "ENABLED_FLAG",
+            "attribute_alias": "ENABLED_FLAG"
+        },
+        {
+            "name": "INSTRUCTIONS",
+            "attribute_alias": "INSTRUCTIONS"
+        }
+    ],
+    "rows": [
+        {
+            "_EXPORT_SUMMARY": "Offer enrichment v1.0",
+            "CREATED_ON": "2026-12-28 13:03:25",
+            "MODIFIED_ON": "2026-12-28 13:36:20",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f2bf4bafc76300bf4b025041000001",
+            "PROTOTYPE_CLASS": "axenox/genai/AI/Agents/GenericAssistant.php",
+            "DATA_CONNECTION_DEFAULT": null,
+            "CONFIG_UXON": {
+                "response_answer_path": "$.relevance_reasoning",
+                "response_json_schema": {
+                    "type": "object",
+                    "properties": {
+                        "relevant": {
+                            "type": "boolean",
+                            "description": "FALSE if the ad does not offer the kind of product the user is looking for at all"
+                        },
+                        "relevance_reasoning": {
+                            "type": "string",
+                            "description": "One or two sentences explaining the relevance decision"
+                        },
+                        "ad": {
+                            "type": "object",
+                            "description": "General data of the ad - especially important for ads entered manually without structured data",
+                            "properties": {
+                                "title": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "description": "Short title of the ad (max. 100 characters) - use the original title if there is one"
+                                },
+                                "price": {
+                                    "type": [
+                                        "number",
+                                        "null"
+                                    ],
+                                    "description": "Asking price in EUR as plain number"
+                                },
+                                "seller_name": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "description": "Name of the seller or dealer"
+                                },
+                                "seller_address": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "description": "Address or location of the seller"
+                                }
+                            },
+                            "required": [
+                                "title",
+                                "price",
+                                "seller_name",
+                                "seller_address"
+                            ],
+                            "additionalProperties": false
+                        },
+                        "requirements": {
+                            "type": "array",
+                            "description": "Values of requirements found in the ad",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "alias": {
+                                        "type": "string",
+                                        "description": "Alias of the requirement"
+                                    },
+                                    "value": {
+                                        "type": [
+                                            "string",
+                                            "number",
+                                            "boolean",
+                                            "null"
+                                        ],
+                                        "description": "Value matching the requirement type or null if unknown"
+                                    }
+                                },
+                                "required": [
+                                    "alias",
+                                    "value"
+                                ],
+                                "additionalProperties": false
+                            }
+                        },
+                        "product_model": {
+                            "anyOf": [
+                                {
+                                    "type": "null"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "existing_model_id": {
+                                            "type": [
+                                                "integer",
+                                                "null"
+                                            ],
+                                            "description": "Id of a known product model if the ad matches it"
+                                        },
+                                        "manufacturer": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "model_name": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ],
+                                            "description": "e.g. 5008 II"
+                                        },
+                                        "model_suffix": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ],
+                                            "description": "Technical variant only - e.g. 1.2 PureTech 130 EAT8"
+                                        },
+                                        "model_number": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ],
+                                            "description": "Unique model identifier - for cars HSN/TSN if known"
+                                        },
+                                        "manufactured_from_year": {
+                                            "type": [
+                                                "integer",
+                                                "null"
+                                            ]
+                                        },
+                                        "manufactured_to_year": {
+                                            "type": [
+                                                "integer",
+                                                "null"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "existing_model_id",
+                                        "manufacturer",
+                                        "model_name",
+                                        "model_suffix",
+                                        "model_number",
+                                        "manufactured_from_year",
+                                        "manufactured_to_year"
+                                    ],
+                                    "additionalProperties": false
+                                }
+                            ]
+                        }
+                    },
+                    "required": [
+                        "relevant",
+                        "relevance_reasoning",
+                        "ad",
+                        "requirements",
+                        "product_model"
+                    ],
+                    "additionalProperties": false
+                }
+            },
+            "VERSION": "1.0",
+            "DESCRIPTION": "Initial version",
+            "AI_AGENT": "0x11f289d69358990a89d6025041000001",
+            "ENABLED_FLAG": 1,
+            "INSTRUCTIONS": [
+                "// Multiline text delimited by `\n`",
+                "You are an assistant helping a private person to find the best buying opportunity. You receive the description of what the user is looking for (the project), a list of requirements, the product models known so far and one ad from a shop or market place.",
+                "",
+                "## Your tasks",
+                "",
+                "1. **Relevance**: decide if the ad is relevant at all. It must offer the kind of product the user is looking for. Ads for spare parts, accessories, search requests (e.g. \"Suche ...\"), rentals or completely different products are NOT relevant. An ad is still relevant if it does not meet all requirements - the ranking happens later. Explain your decision briefly in `relevance_reasoning`.",
+                "2. **Requirements**: return a value for every requirement you can determine from the ad (title, structured shop data, description) or from reliable knowledge about the exact product model. Use the `alias` of the requirement. Values must match the requirement type:",
+                "    - `Boolean` - `true` or `false`",
+                "    - `Integer` - whole numbers without units",
+                "    - `Number` - numbers with a dot as decimal separator, without units",
+                "    - `Date` - `YYYY-MM-DD`",
+                "    - `Text` - short text",
+                "   Return `null` if you cannot determine a value - never guess. Do NOT evaluate the conditions - just report the values.",
+                "3. **Product model**: a product model is defined by manufacturer, model, generation and technical variant (for cars: engine, power and gearbox) - NOT by trim levels, equipment lines or packages (e.g. `Active`, `Allure`, `GT`, `GT Line`, `Crossway`). Ads with different trim levels of the same technical variant belong to the same model.",
+                "    - If the ad matches one of the known product models, return its id in `existing_model_id` - prefer known models over creating new ones.",
+                "    - Otherwise describe the new model: manufacturer, model name (e.g. `5008 II`), suffix with the technical variant only (e.g. `1.2 PureTech 130 EAT8`), model number (for cars `<HSN>/<TSN>` if known) and production years of this model generation.",
+                "    - Return `null` for `product_model` if the ad does not contain enough information to identify a model.",
+                "",
+                "Write all texts in the language given in the project."
+            ]
+        }
+    ],
+    "totals_rows": [],
+    "filters": {
+        "operator": "AND",
+        "base_object_alias": "axenox.GenAI.AI_AGENT_VERSION",
+        "conditions": [
+            {
+                "expression": "AI_AGENT__APP",
+                "comparator": "=",
+                "value": "0x11f2aba728baaa4caba7025041000001",
+                "object_alias": "axenox.GenAI.AI_AGENT_VERSION"
+            }
+        ]
+    },
+    "rows_limit": null,
+    "rows_offset": 0,
+    "sorters": [
+        {
+            "attribute_alias": "CREATED_ON",
+            "direction": "ASC"
+        },
+        {
+            "attribute_alias": "UID",
+            "direction": "ASC"
+        }
+    ]
+}

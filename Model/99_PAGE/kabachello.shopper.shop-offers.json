@@ -1,0 +1,126 @@
+{
+    "uid": "0x11f2a34c9142a24ca34c025041000001",
+    "alias_with_namespace": "kabachello.shopper.shop-offers",
+    "menu_parent_page_selector": "0x11f2a45a7b7da47aa45a025041000001",
+    "menu_index": 0,
+    "menu_visible": true,
+    "name": "Ads",
+    "description": "All ads imported from shops or entered manually - including their history",
+    "intro": "",
+    "replaces_page_selector": null,
+    "created_by_user_selector": "0x11eba2828d04fc0aa282025041000001",
+    "created_on": "2026-12-28 13:31:12",
+    "modified_by_user_selector": "0x11eba2828d04fc0aa282025041000001",
+    "modified_on": "2026-12-28 13:32:54",
+    "contents": {
+        "widget_type": "DataTable",
+        "object_alias": "kabachello.Shopper.shop_offer",
+        "filters": [
+            {
+                "attribute_alias": "project"
+            },
+            {
+                "attribute_alias": "shop"
+            },
+            {
+                "attribute_alias": "status",
+                "input_widget": {
+                    "widget_type": "InputSelect",
+                    "multi_select": true
+                }
+            },
+            {
+                "attribute_alias": "offer_source"
+            },
+            {
+                "attribute_alias": "title"
+            },
+            {
+                "attribute_alias": "ad_no"
+            }
+        ],
+        "columns": [
+            {
+                "attribute_alias": "shop__LABEL"
+            },
+            {
+                "attribute_alias": "ad_no"
+            },
+            {
+                "attribute_alias": "title"
+            },
+            {
+                "attribute_alias": "price"
+            },
+            {
+                "attribute_alias": "seller_name"
+            },
+            {
+                "attribute_alias": "seller_address"
+            },
+            {
+                "attribute_alias": "status"
+            },
+            {
+                "attribute_alias": "offer__LABEL",
+                "caption": "Offer"
+            },
+            {
+                "attribute_alias": "offer_source__LABEL",
+                "caption": "Source"
+            },
+            {
+                "attribute_alias": "created_on",
+                "caption": "Imported"
+            },
+            {
+                "attribute_alias": "last_seen_on"
+            }
+        ],
+        "sorters": [
+            {
+                "attribute_alias": "created_on",
+                "direction": "desc"
+            }
+        ],
+        "buttons": [
+            {
+                "caption": "Add ad manually",
+                "action_alias": "exface.Core.ShowObjectCreateDialog"
+            },
+            {
+                "action_alias": "exface.Core.ShowObjectEditDialog",
+                "bind_to_double_click": true
+            },
+            {
+                "caption": "Open ad",
+                "action": {
+                    "alias": "exface.Core.GoToUrl",
+                    "url": "[#url#]",
+                    "open_in_new_window": true
+                }
+            },
+            {
+                "caption": "Process again",
+                "icon": "repeat",
+                "hint": "Let the AI analyse this ad again in the next run",
+                "action": {
+                    "alias": "exface.Core.UpdateData",
+                    "input_rows_min": 1,
+                    "input_mapper": {
+                        "inherit_columns": "own_system_attributes",
+                        "column_to_column_mappings": [
+                            {
+                                "from": 30,
+                                "to": "status"
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "action_alias": "exface.Core.DeleteObject"
+            }
+        ]
+    }
+}

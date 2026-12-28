@@ -1,0 +1,195 @@
+{
+    "object_alias": "axenox.ETL.step",
+    "columns": [
+        {
+            "name": "_EXPORT_SUMMARY",
+            "hidden": true,
+            "attribute_alias": "name"
+        },
+        {
+            "name": "CREATED_ON",
+            "attribute_alias": "CREATED_ON"
+        },
+        {
+            "name": "MODIFIED_ON",
+            "attribute_alias": "MODIFIED_ON"
+        },
+        {
+            "name": "CREATED_BY_USER",
+            "attribute_alias": "CREATED_BY_USER"
+        },
+        {
+            "name": "MODIFIED_BY_USER",
+            "attribute_alias": "MODIFIED_BY_USER"
+        },
+        {
+            "name": "UID",
+            "attribute_alias": "UID"
+        },
+        {
+            "name": "to_object",
+            "attribute_alias": "to_object"
+        },
+        {
+            "name": "stop_flow_on_error",
+            "attribute_alias": "stop_flow_on_error"
+        },
+        {
+            "name": "disabled",
+            "attribute_alias": "disabled"
+        },
+        {
+            "name": "flow",
+            "attribute_alias": "flow"
+        },
+        {
+            "name": "from_object",
+            "attribute_alias": "from_object"
+        },
+        {
+            "name": "type",
+            "attribute_alias": "type"
+        },
+        {
+            "name": "etl_config_uxon",
+            "attribute_alias": "etl_config_uxon"
+        },
+        {
+            "name": "name",
+            "attribute_alias": "name"
+        },
+        {
+            "name": "etl_prototype",
+            "attribute_alias": "etl_prototype"
+        },
+        {
+            "name": "description",
+            "attribute_alias": "description"
+        },
+        {
+            "name": "step_flow_sequence",
+            "attribute_alias": "step_flow_sequence"
+        },
+        {
+            "name": "parent_step",
+            "attribute_alias": "parent_step"
+        }
+    ],
+    "rows": [
+        {
+            "_EXPORT_SUMMARY": "AI: requirements and models",
+            "CREATED_ON": "2026-12-28 13:03:51",
+            "MODIFIED_ON": "2026-12-28 13:14:03",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f28191bf0a6c368191025041000001",
+            "to_object": "0x11f2a15608734546a156025041000001",
+            "stop_flow_on_error": 0,
+            "disabled": 0,
+            "flow": "0x11f2b203b8ea1ee6b203025041000001",
+            "from_object": "0x11f28b240a5365808b24025041000001",
+            "type": "T",
+            "etl_config_uxon": {
+                "agent_alias": "kabachello.Shopper.offer_enrichment",
+                "max_rows_per_run": 20
+            },
+            "name": "AI: requirements and models",
+            "etl_prototype": "kabachello/shopper/ETLPrototypes/OfferAiEnrichment.php",
+            "description": "AI checks relevance, extracts requirement values and assigns product models",
+            "step_flow_sequence": 2,
+            "parent_step": null
+        },
+        {
+            "_EXPORT_SUMMARY": "AI: offer analysis and scores",
+            "CREATED_ON": "2026-12-28 13:03:51",
+            "MODIFIED_ON": "2026-12-28 13:14:03",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f29316bf0a85f49316025041000001",
+            "to_object": "0x11f2bd0a0e4f97a8bd0a025041000001",
+            "stop_flow_on_error": 0,
+            "disabled": 0,
+            "flow": "0x11f2b203b8ea1ee6b203025041000001",
+            "from_object": "0x11f2a15608734546a156025041000001",
+            "type": "L",
+            "etl_config_uxon": {
+                "agent_alias": "kabachello.Shopper.offer_analysis",
+                "max_rows_per_run": 10
+            },
+            "name": "AI: offer analysis and scores",
+            "etl_prototype": "kabachello/shopper/ETLPrototypes/OfferAiAnalysis.php",
+            "description": "AI writes summaries and risks, scores criteria and updates model knowledge",
+            "step_flow_sequence": 3,
+            "parent_step": null
+        },
+        {
+            "_EXPORT_SUMMARY": "Combine shop offers into offers",
+            "CREATED_ON": "2026-12-28 13:03:51",
+            "MODIFIED_ON": "2026-12-28 13:03:51",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f295f8bf0a190295f8025041000001",
+            "to_object": "0x11f2a15608734546a156025041000001",
+            "stop_flow_on_error": 0,
+            "disabled": 0,
+            "flow": "0x11f2b203b8ea1ee6b203025041000001",
+            "from_object": "0x11f28b240a5365808b24025041000001",
+            "type": "T",
+            "etl_config_uxon": {
+                "obsolete_after_days": 7
+            },
+            "name": "Combine shop offers into offers",
+            "etl_prototype": "kabachello/shopper/ETLPrototypes/OfferConstruction.php",
+            "description": "Links imported and manual shop offers to offers, merges prices and seller data, marks outdated offers as obsolete",
+            "step_flow_sequence": 1,
+            "parent_step": null
+        },
+        {
+            "_EXPORT_SUMMARY": "Read offer sources",
+            "CREATED_ON": "2026-12-28 13:03:51",
+            "MODIFIED_ON": "2026-12-28 13:03:51",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f2a2c1bf09b124a2c1025041000001",
+            "to_object": "0x11f28b240a5365808b24025041000001",
+            "stop_flow_on_error": 0,
+            "disabled": 0,
+            "flow": "0x11f2b203b8ea1ee6b203025041000001",
+            "from_object": "0x11f2a344041b3b20a344025041000001",
+            "type": "E",
+            "etl_config_uxon": {
+                "max_details_per_source": 25
+            },
+            "name": "Read offer sources",
+            "etl_prototype": "kabachello/shopper/ETLPrototypes/OfferSourcing.php",
+            "description": "Monitors saved searches of all enabled offer sources and saves new or changed ads as shop offers",
+            "step_flow_sequence": 0,
+            "parent_step": null
+        }
+    ],
+    "totals_rows": [],
+    "filters": {
+        "operator": "AND",
+        "base_object_alias": "axenox.ETL.step",
+        "conditions": [
+            {
+                "expression": "flow__app",
+                "comparator": "=",
+                "value": "0x11f2aba728baaa4caba7025041000001",
+                "object_alias": "axenox.ETL.step"
+            }
+        ]
+    },
+    "rows_limit": null,
+    "rows_offset": 0,
+    "sorters": [
+        {
+            "attribute_alias": "CREATED_ON",
+            "direction": "ASC"
+        },
+        {
+            "attribute_alias": "UID",
+            "direction": "ASC"
+        }
+    ]
+}

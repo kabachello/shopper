@@ -3,7 +3,13 @@
     "require": {
         "exface/core": "^1.0",
         "axenox/etl": "^1",
-        "axenox/genai": "^1"
+        "axenox/genai": "^1",
+        "guzzlehttp/guzzle": "^7",
+        "symfony/dom-crawler": "^6.4",
+        "symfony/css-selector": "^6.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6||^10||^11||^12||^13"
     },
     "autoload": {
         "psr-4": {
@@ -12,7 +18,8 @@
         "exclude-from-classmap": [
             "/Config/",
             "/Translations/",
-            "/Model/"
+            "/Model/",
+            "/Tests/"
         ]
     },
     "extra": {

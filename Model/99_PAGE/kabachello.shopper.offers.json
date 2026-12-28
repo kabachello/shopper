@@ -1,0 +1,239 @@
+{
+    "uid": "0x11f2a45a7b7da47aa45a025041000001",
+    "alias_with_namespace": "kabachello.shopper.offers",
+    "menu_parent_page_selector": "0xf830f1cbba2c11e7895fe4b318306b9a",
+    "menu_index": 100,
+    "menu_visible": true,
+    "name": "Shopper",
+    "description": "Best buying opportunities found and analysed by AI",
+    "intro": "",
+    "replaces_page_selector": null,
+    "created_by_user_selector": "0x11eba2828d04fc0aa282025041000001",
+    "created_on": "2026-12-28 13:30:36",
+    "modified_by_user_selector": "0x11eba2828d04fc0aa282025041000001",
+    "modified_on": "2026-12-28 13:30:36",
+    "icon": "shopping-cart",
+    "contents": {
+        "widget_type": "SplitHorizontal",
+        "object_alias": "kabachello.Shopper.offer",
+        "panels": [
+            {
+                "width": "70%",
+                "widgets": [
+                    {
+                        "widget_type": "DataTable",
+                        "id": "offers_table",
+                        "object_alias": "kabachello.Shopper.offer",
+                        "caption": "Offers",
+                        "filters": [
+                            {
+                                "attribute_alias": "project",
+                                "value": "=projects_table!id",
+                                "comparator": "==",
+                                "hidden": true
+                            },
+                            {
+                                "attribute_alias": "product_model",
+                                "value": "=models_table!id",
+                                "comparator": "==",
+                                "hidden": true
+                            },
+                            {
+                                "attribute_alias": "status",
+                                "comparator": "[",
+                                "value": "10,50",
+                                "input_widget": {
+                                    "widget_type": "InputSelect",
+                                    "multi_select": true
+                                }
+                            },
+                            {
+                                "attribute_alias": "name"
+                            },
+                            {
+                                "attribute_alias": "price",
+                                "comparator": "<="
+                            },
+                            {
+                                "attribute_alias": "score_avg",
+                                "comparator": ">="
+                            }
+                        ],
+                        "columns": [
+                            {
+                                "attribute_alias": "image_url",
+                                "caption": "Image"
+                            },
+                            {
+                                "attribute_alias": "name"
+                            },
+                            {
+                                "attribute_alias": "price"
+                            },
+                            {
+                                "attribute_alias": "score_avg",
+                                "cell_widget": {
+                                    "widget_type": "ProgressBar",
+                                    "color_scale": {
+                                        "0": "red",
+                                        "50": "yellow",
+                                        "70": "lightgreen",
+                                        "85": "green"
+                                    }
+                                }
+                            },
+                            {
+                                "attribute_group_alias": "kabachello.Shopper.list_attributes"
+                            },
+                            {
+                                "attribute_alias": "product_model__label",
+                                "caption": "Model"
+                            },
+                            {
+                                "attribute_alias": "status"
+                            },
+                            {
+                                "attribute_alias": "shop_offer_count"
+                            },
+                            {
+                                "attribute_alias": "seller_address"
+                            }
+                        ],
+                        "sorters": [
+                            {
+                                "attribute_alias": "score_avg",
+                                "direction": "desc"
+                            }
+                        ],
+                        "buttons": [
+                            {
+                                "action_alias": "exface.Core.ShowObjectEditDialog",
+                                "bind_to_double_click": true
+                            },
+                            {
+                                "caption": "Add ad manually",
+                                "icon": "plus",
+                                "action": {
+                                    "alias": "exface.Core.ShowObjectCreateDialog",
+                                    "object_alias": "kabachello.Shopper.shop_offer",
+                                    "prefill_with_input_data": false
+                                }
+                            },
+                            {
+                                "caption": "Reject",
+                                "icon": "thumbs-down",
+                                "action": {
+                                    "alias": "exface.Core.UpdateData",
+                                    "input_rows_min": 1,
+                                    "input_mapper": {
+                                        "inherit_columns": "own_system_attributes",
+                                        "column_to_column_mappings": [
+                                            {
+                                                "from": 80,
+                                                "to": "status"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            {
+                                "caption": "Check offers now",
+                                "icon": "refresh",
+                                "action": {
+                                    "alias": "axenox.ETL.RunETLFlow",
+                                    "flow_alias": "offers"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "widgets": [
+                    {
+                        "widget_type": "SplitVertical",
+                        "panels": [
+                            {
+                                "height": "40%",
+                                "widgets": [
+                                    {
+                                        "widget_type": "DataTable",
+                                        "id": "projects_table",
+                                        "object_alias": "kabachello.Shopper.project",
+                                        "caption": "Projects",
+                                        "multi_select": false,
+                                        "columns": [
+                                            {
+                                                "attribute_alias": "name"
+                                            },
+                                            {
+                                                "attribute_alias": "product_category__LABEL"
+                                            }
+                                        ],
+                                        "buttons": [
+                                            {
+                                                "action_alias": "exface.Core.ShowObjectCreateDialog"
+                                            },
+                                            {
+                                                "action_alias": "exface.Core.ShowObjectEditDialog",
+                                                "bind_to_double_click": true
+                                            },
+                                            {
+                                                "action_alias": "exface.Core.DeleteObject"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "widgets": [
+                                    {
+                                        "widget_type": "DataTable",
+                                        "id": "models_table",
+                                        "object_alias": "kabachello.Shopper.product_model",
+                                        "caption": "Product models",
+                                        "multi_select": false,
+                                        "filters": [
+                                            {
+                                                "attribute_alias": "project",
+                                                "value": "=projects_table!id",
+                                                "comparator": "==",
+                                                "hidden": true
+                                            }
+                                        ],
+                                        "columns": [
+                                            {
+                                                "attribute_alias": "label"
+                                            },
+                                            {
+                                                "attribute_alias": "relevance"
+                                            },
+                                            {
+                                                "attribute_alias": "manufactured_from_year"
+                                            }
+                                        ],
+                                        "sorters": [
+                                            {
+                                                "attribute_alias": "relevance",
+                                                "direction": "desc"
+                                            }
+                                        ],
+                                        "buttons": [
+                                            {
+                                                "action_alias": "exface.Core.ShowObjectEditDialog",
+                                                "bind_to_double_click": true
+                                            },
+                                            {
+                                                "action_alias": "exface.Core.DeleteObject"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

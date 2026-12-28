@@ -1,0 +1,169 @@
+{
+    "object_alias": "exface.Core.OBJECT",
+    "columns": [
+        {
+            "name": "_EXPORT_SUMMARY",
+            "hidden": true,
+            "attribute_alias": "LABEL"
+        },
+        {
+            "name": "CREATED_ON",
+            "attribute_alias": "CREATED_ON"
+        },
+        {
+            "name": "MODIFIED_ON",
+            "attribute_alias": "MODIFIED_ON"
+        },
+        {
+            "name": "CREATED_BY_USER",
+            "attribute_alias": "CREATED_BY_USER"
+        },
+        {
+            "name": "MODIFIED_BY_USER",
+            "attribute_alias": "MODIFIED_BY_USER"
+        },
+        {
+            "name": "UID",
+            "attribute_alias": "UID"
+        },
+        {
+            "name": "READABLE_FLAG",
+            "attribute_alias": "READABLE_FLAG"
+        },
+        {
+            "name": "WRITABLE_FLAG",
+            "attribute_alias": "WRITABLE_FLAG"
+        },
+        {
+            "name": "COMMENTS",
+            "attribute_alias": "COMMENTS"
+        },
+        {
+            "name": "DOCS",
+            "attribute_alias": "DOCS"
+        },
+        {
+            "name": "NAME",
+            "attribute_alias": "NAME"
+        },
+        {
+            "name": "INHERIT_DATA_SOURCE_BASE_OBJECT",
+            "attribute_alias": "INHERIT_DATA_SOURCE_BASE_OBJECT"
+        },
+        {
+            "name": "DATA_SOURCE",
+            "attribute_alias": "DATA_SOURCE"
+        },
+        {
+            "name": "APP",
+            "attribute_alias": "APP"
+        },
+        {
+            "name": "SHORT_DESCRIPTION",
+            "attribute_alias": "SHORT_DESCRIPTION"
+        },
+        {
+            "name": "PARENT_OBJECT",
+            "attribute_alias": "PARENT_OBJECT"
+        },
+        {
+            "name": "DATA_ADDRESS_PROPS",
+            "attribute_alias": "DATA_ADDRESS_PROPS"
+        },
+        {
+            "name": "DEFAULT_EDITOR_UXON",
+            "attribute_alias": "DEFAULT_EDITOR_UXON"
+        },
+        {
+            "name": "ALIAS",
+            "attribute_alias": "ALIAS"
+        },
+        {
+            "name": "DATA_ADDRESS",
+            "attribute_alias": "DATA_ADDRESS"
+        }
+    ],
+    "rows": [
+        {
+            "_EXPORT_SUMMARY": "Offer source [kabachello.Shopper.offer_source]",
+            "CREATED_ON": "2026-12-28 10:42:37",
+            "MODIFIED_ON": "2026-12-28 13:29:19",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f2a344041b3b20a344025041000001",
+            "READABLE_FLAG": 1,
+            "WRITABLE_FLAG": 1,
+            "COMMENTS": null,
+            "DOCS": null,
+            "NAME": "Offer source",
+            "INHERIT_DATA_SOURCE_BASE_OBJECT": 1,
+            "DATA_SOURCE": "0x11f2b028522f2dfab028025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "SHORT_DESCRIPTION": "Saved searches in shops, that are monitored automatically by offer source prototypes",
+            "PARENT_OBJECT": null,
+            "DATA_ADDRESS_PROPS": null,
+            "DEFAULT_EDITOR_UXON": {
+                "widget_type": "Dialog",
+                "width": 2,
+                "widgets": [
+                    {
+                        "attribute_alias": "project"
+                    },
+                    {
+                        "attribute_alias": "shop"
+                    },
+                    {
+                        "attribute_alias": "name",
+                        "width": "max"
+                    },
+                    {
+                        "attribute_alias": "disabled_flag"
+                    },
+                    {
+                        "attribute_alias": "prototype_path",
+                        "width": "max",
+                        "hint": "PHP class reading the source - e.g. kabachello/shopper/OfferSources/KleinanzeigenDeScraper.php"
+                    },
+                    {
+                        "attribute_alias": "uxon_config",
+                        "width": "max",
+                        "height": 10,
+                        "hint": "Configuration of the prototype: e.g. the search URL"
+                    },
+                    {
+                        "attribute_alias": "description",
+                        "width": "max",
+                        "height": 3
+                    }
+                ]
+            },
+            "ALIAS": "offer_source",
+            "DATA_ADDRESS": "offer_source"
+        }
+    ],
+    "totals_rows": [],
+    "filters": {
+        "operator": "AND",
+        "base_object_alias": "exface.Core.OBJECT",
+        "conditions": [
+            {
+                "expression": "APP",
+                "comparator": "=",
+                "value": "0x11f2aba728baaa4caba7025041000001",
+                "object_alias": "exface.Core.OBJECT"
+            }
+        ]
+    },
+    "rows_limit": null,
+    "rows_offset": 0,
+    "sorters": [
+        {
+            "attribute_alias": "CREATED_ON",
+            "direction": "ASC"
+        },
+        {
+            "attribute_alias": "UID",
+            "direction": "ASC"
+        }
+    ]
+}

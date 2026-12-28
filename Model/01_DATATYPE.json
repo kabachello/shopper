@@ -1,0 +1,265 @@
+{
+    "object_alias": "exface.Core.DATATYPE",
+    "columns": [
+        {
+            "name": "_EXPORT_SUMMARY",
+            "hidden": true,
+            "attribute_alias": "NAME"
+        },
+        {
+            "name": "CREATED_ON",
+            "attribute_alias": "CREATED_ON"
+        },
+        {
+            "name": "MODIFIED_ON",
+            "attribute_alias": "MODIFIED_ON"
+        },
+        {
+            "name": "CREATED_BY_USER",
+            "attribute_alias": "CREATED_BY_USER"
+        },
+        {
+            "name": "MODIFIED_BY_USER",
+            "attribute_alias": "MODIFIED_BY_USER"
+        },
+        {
+            "name": "UID",
+            "attribute_alias": "UID"
+        },
+        {
+            "name": "APP",
+            "attribute_alias": "APP"
+        },
+        {
+            "name": "NAME",
+            "attribute_alias": "NAME"
+        },
+        {
+            "name": "PROTOTYPE",
+            "attribute_alias": "PROTOTYPE"
+        },
+        {
+            "name": "CONFIG_UXON",
+            "attribute_alias": "CONFIG_UXON"
+        },
+        {
+            "name": "VALIDATION_ERROR",
+            "attribute_alias": "VALIDATION_ERROR"
+        },
+        {
+            "name": "DEFAULT_DISPLAY_UXON",
+            "attribute_alias": "DEFAULT_DISPLAY_UXON"
+        },
+        {
+            "name": "DEFAULT_EDITOR_UXON",
+            "attribute_alias": "DEFAULT_EDITOR_UXON"
+        },
+        {
+            "name": "ALIAS",
+            "attribute_alias": "ALIAS"
+        },
+        {
+            "name": "SHORT_DESCRIPTION",
+            "attribute_alias": "SHORT_DESCRIPTION"
+        }
+    ],
+    "rows": [
+        {
+            "_EXPORT_SUMMARY": "Requirement type",
+            "CREATED_ON": "2026-12-28 11:50:09",
+            "MODIFIED_ON": "2026-12-28 11:50:09",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f28cf57345daf68cf5025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "NAME": "Requirement type",
+            "PROTOTYPE": "exface/core/DataTypes/StringEnumDataType.php",
+            "CONFIG_UXON": {
+                "values": {
+                    "Text": "Text",
+                    "Number": "Number",
+                    "Integer": "Integer",
+                    "Boolean": "Yes/No",
+                    "Date": "Date",
+                    "DateTime": "Date and time",
+                    "Time": "Time"
+                }
+            },
+            "VALIDATION_ERROR": null,
+            "DEFAULT_DISPLAY_UXON": null,
+            "DEFAULT_EDITOR_UXON": null,
+            "ALIAS": "RequirementType",
+            "SHORT_DESCRIPTION": "Type model key of the CustomAttributeDefinitionBehavior on project requirements"
+        },
+        {
+            "_EXPORT_SUMMARY": "Offer status",
+            "CREATED_ON": "2026-12-28 11:50:09",
+            "MODIFIED_ON": "2026-12-28 12:07:28",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f28e2a734511668e2a025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "NAME": "Offer status",
+            "PROTOTYPE": "exface/core/DataTypes/NumberEnumDataType.php",
+            "CONFIG_UXON": {
+                "values": {
+                    "10": "Active",
+                    "20": "Irrelevant",
+                    "50": "Analysed",
+                    "80": "Rejected",
+                    "100": "Obsolete"
+                }
+            },
+            "VALIDATION_ERROR": null,
+            "DEFAULT_DISPLAY_UXON": null,
+            "DEFAULT_EDITOR_UXON": null,
+            "ALIAS": "OfferStatus",
+            "SHORT_DESCRIPTION": "Status of a combined offer"
+        },
+        {
+            "_EXPORT_SUMMARY": "Weight",
+            "CREATED_ON": "2026-12-28 11:50:09",
+            "MODIFIED_ON": "2026-12-28 12:07:28",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f2a1ec73456e5ea1ec025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "NAME": "Weight",
+            "PROTOTYPE": "exface/core/DataTypes/NumberEnumDataType.php",
+            "CONFIG_UXON": {
+                "values": {
+                    "1": "Low",
+                    "2": "Medium",
+                    "3": "High",
+                    "4": "Critical"
+                }
+            },
+            "VALIDATION_ERROR": null,
+            "DEFAULT_DISPLAY_UXON": null,
+            "DEFAULT_EDITOR_UXON": null,
+            "ALIAS": "Weight",
+            "SHORT_DESCRIPTION": "Importance of a project requirement or criteria"
+        },
+        {
+            "_EXPORT_SUMMARY": "Shop offer status",
+            "CREATED_ON": "2026-12-28 11:50:09",
+            "MODIFIED_ON": "2026-12-28 12:07:28",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f2a6957344e9b6a695025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "NAME": "Shop offer status",
+            "PROTOTYPE": "exface/core/DataTypes/NumberEnumDataType.php",
+            "CONFIG_UXON": {
+                "values": {
+                    "10": "Imported",
+                    "20": "Offer update failed",
+                    "30": "Offer updated",
+                    "60": "Requirements analysed",
+                    "70": "Analysis failed",
+                    "100": "Processed"
+                }
+            },
+            "VALIDATION_ERROR": null,
+            "DEFAULT_DISPLAY_UXON": null,
+            "DEFAULT_EDITOR_UXON": null,
+            "ALIAS": "ShopOfferStatus",
+            "SHORT_DESCRIPTION": "Processing state of a shop offer in the offer ETL flow"
+        },
+        {
+            "_EXPORT_SUMMARY": "Relevance",
+            "CREATED_ON": "2026-12-28 11:50:09",
+            "MODIFIED_ON": "2026-12-28 12:07:28",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f2a81e73458ec0a81e025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "NAME": "Relevance",
+            "PROTOTYPE": "exface/core/DataTypes/NumberEnumDataType.php",
+            "CONFIG_UXON": {
+                "values": {
+                    "-2": "Very low",
+                    "-1": "Low",
+                    "0": "Medium",
+                    "1": "High",
+                    "2": "Very high"
+                }
+            },
+            "VALIDATION_ERROR": null,
+            "DEFAULT_DISPLAY_UXON": null,
+            "DEFAULT_EDITOR_UXON": null,
+            "ALIAS": "Relevance",
+            "SHORT_DESCRIPTION": "Relevance of a product model for the project"
+        },
+        {
+            "_EXPORT_SUMMARY": "Message direction",
+            "CREATED_ON": "2026-12-28 11:50:09",
+            "MODIFIED_ON": "2026-12-28 11:50:09",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f2aa6f7345a770aa6f025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "NAME": "Message direction",
+            "PROTOTYPE": "exface/core/DataTypes/StringEnumDataType.php",
+            "CONFIG_UXON": {
+                "values": {
+                    "in": "Incoming",
+                    "out": "Outgoing"
+                }
+            },
+            "VALIDATION_ERROR": null,
+            "DEFAULT_DISPLAY_UXON": null,
+            "DEFAULT_EDITOR_UXON": null,
+            "ALIAS": "MessageDirection",
+            "SHORT_DESCRIPTION": "Direction of a message to/from a seller"
+        },
+        {
+            "_EXPORT_SUMMARY": "Message channel",
+            "CREATED_ON": "2026-12-28 11:50:09",
+            "MODIFIED_ON": "2026-12-28 11:50:09",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f2b0e77345bf12b0e7025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "NAME": "Message channel",
+            "PROTOTYPE": "exface/core/DataTypes/StringEnumDataType.php",
+            "CONFIG_UXON": {
+                "values": {
+                    "email": "Email",
+                    "in-app": "In-app messenger",
+                    "phone": "Phone"
+                }
+            },
+            "VALIDATION_ERROR": null,
+            "DEFAULT_DISPLAY_UXON": null,
+            "DEFAULT_EDITOR_UXON": null,
+            "ALIAS": "MessageChannel",
+            "SHORT_DESCRIPTION": "Channel used to communicate with a seller"
+        }
+    ],
+    "totals_rows": [],
+    "filters": {
+        "operator": "AND",
+        "base_object_alias": "exface.Core.DATATYPE",
+        "conditions": [
+            {
+                "expression": "APP",
+                "comparator": "=",
+                "value": "0x11f2aba728baaa4caba7025041000001",
+                "object_alias": "exface.Core.DATATYPE"
+            }
+        ]
+    },
+    "rows_limit": null,
+    "rows_offset": 0,
+    "sorters": [
+        {
+            "attribute_alias": "CREATED_ON",
+            "direction": "ASC"
+        },
+        {
+            "attribute_alias": "UID",
+            "direction": "ASC"
+        }
+    ]
+}

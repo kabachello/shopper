@@ -1,0 +1,264 @@
+{
+    "object_alias": "exface.Core.OBJECT",
+    "columns": [
+        {
+            "name": "_EXPORT_SUMMARY",
+            "hidden": true,
+            "attribute_alias": "LABEL"
+        },
+        {
+            "name": "CREATED_ON",
+            "attribute_alias": "CREATED_ON"
+        },
+        {
+            "name": "MODIFIED_ON",
+            "attribute_alias": "MODIFIED_ON"
+        },
+        {
+            "name": "CREATED_BY_USER",
+            "attribute_alias": "CREATED_BY_USER"
+        },
+        {
+            "name": "MODIFIED_BY_USER",
+            "attribute_alias": "MODIFIED_BY_USER"
+        },
+        {
+            "name": "UID",
+            "attribute_alias": "UID"
+        },
+        {
+            "name": "READABLE_FLAG",
+            "attribute_alias": "READABLE_FLAG"
+        },
+        {
+            "name": "WRITABLE_FLAG",
+            "attribute_alias": "WRITABLE_FLAG"
+        },
+        {
+            "name": "COMMENTS",
+            "attribute_alias": "COMMENTS"
+        },
+        {
+            "name": "DOCS",
+            "attribute_alias": "DOCS"
+        },
+        {
+            "name": "NAME",
+            "attribute_alias": "NAME"
+        },
+        {
+            "name": "INHERIT_DATA_SOURCE_BASE_OBJECT",
+            "attribute_alias": "INHERIT_DATA_SOURCE_BASE_OBJECT"
+        },
+        {
+            "name": "DATA_SOURCE",
+            "attribute_alias": "DATA_SOURCE"
+        },
+        {
+            "name": "APP",
+            "attribute_alias": "APP"
+        },
+        {
+            "name": "SHORT_DESCRIPTION",
+            "attribute_alias": "SHORT_DESCRIPTION"
+        },
+        {
+            "name": "PARENT_OBJECT",
+            "attribute_alias": "PARENT_OBJECT"
+        },
+        {
+            "name": "DATA_ADDRESS_PROPS",
+            "attribute_alias": "DATA_ADDRESS_PROPS"
+        },
+        {
+            "name": "DEFAULT_EDITOR_UXON",
+            "attribute_alias": "DEFAULT_EDITOR_UXON"
+        },
+        {
+            "name": "ALIAS",
+            "attribute_alias": "ALIAS"
+        },
+        {
+            "name": "DATA_ADDRESS",
+            "attribute_alias": "DATA_ADDRESS"
+        }
+    ],
+    "rows": [
+        {
+            "_EXPORT_SUMMARY": "Product model [kabachello.Shopper.product_model]",
+            "CREATED_ON": "2026-12-28 10:42:41",
+            "MODIFIED_ON": "2026-12-28 13:29:19",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f29f0d066705309f0d025041000001",
+            "READABLE_FLAG": 1,
+            "WRITABLE_FLAG": 1,
+            "COMMENTS": null,
+            "DOCS": null,
+            "NAME": "Product model",
+            "INHERIT_DATA_SOURCE_BASE_OBJECT": 1,
+            "DATA_SOURCE": "0x11f2b028522f2dfab028025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "SHORT_DESCRIPTION": "Knowledge base about concrete product models of a project",
+            "PARENT_OBJECT": null,
+            "DATA_ADDRESS_PROPS": null,
+            "DEFAULT_EDITOR_UXON": {
+                "widget_type": "Dialog",
+                "maximized": true,
+                "widgets": [
+                    {
+                        "widget_type": "Tabs",
+                        "tabs": [
+                            {
+                                "caption": "Model",
+                                "widgets": [
+                                    {
+                                        "widget_type": "WidgetGroup",
+                                        "caption": "Model",
+                                        "widgets": [
+                                            {
+                                                "attribute_alias": "project"
+                                            },
+                                            {
+                                                "attribute_alias": "product_category"
+                                            },
+                                            {
+                                                "attribute_alias": "manufacturer"
+                                            },
+                                            {
+                                                "attribute_alias": "model_name"
+                                            },
+                                            {
+                                                "attribute_alias": "model_suffix"
+                                            },
+                                            {
+                                                "attribute_alias": "model_number"
+                                            },
+                                            {
+                                                "attribute_alias": "manufactured_from_year"
+                                            },
+                                            {
+                                                "attribute_alias": "manufactured_to_year"
+                                            },
+                                            {
+                                                "attribute_alias": "relevance"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "widget_type": "WidgetGroup",
+                                        "caption": "Properties",
+                                        "widgets": [
+                                            {
+                                                "attribute_group_alias": "~CUSTOM"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "widget_type": "WidgetGroup",
+                                        "caption": "Knowledge",
+                                        "widgets": [
+                                            {
+                                                "attribute_alias": "summary",
+                                                "width": "max",
+                                                "height": 4
+                                            },
+                                            {
+                                                "attribute_alias": "verdict",
+                                                "width": "max",
+                                                "height": 4
+                                            },
+                                            {
+                                                "attribute_alias": "risks",
+                                                "width": "max",
+                                                "height": 4
+                                            },
+                                            {
+                                                "attribute_alias": "notes",
+                                                "width": "max",
+                                                "height": 6
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "caption": "Offers",
+                                "widgets": [
+                                    {
+                                        "widget_type": "DataTable",
+                                        "object_alias": "kabachello.Shopper.offer",
+                                        "filters": [
+                                            {
+                                                "attribute_alias": "product_model",
+                                                "hidden": true,
+                                                "required": true,
+                                                "comparator": "=="
+                                            }
+                                        ],
+                                        "columns": [
+                                            {
+                                                "attribute_alias": "image_url"
+                                            },
+                                            {
+                                                "attribute_alias": "name"
+                                            },
+                                            {
+                                                "attribute_alias": "price"
+                                            },
+                                            {
+                                                "attribute_alias": "score_avg"
+                                            },
+                                            {
+                                                "attribute_alias": "status"
+                                            }
+                                        ],
+                                        "sorters": [
+                                            {
+                                                "attribute_alias": "score_avg",
+                                                "direction": "desc"
+                                            }
+                                        ],
+                                        "buttons": [
+                                            {
+                                                "action_alias": "exface.Core.ShowObjectEditDialog",
+                                                "bind_to_double_click": true
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "ALIAS": "product_model",
+            "DATA_ADDRESS": "product_model"
+        }
+    ],
+    "totals_rows": [],
+    "filters": {
+        "operator": "AND",
+        "base_object_alias": "exface.Core.OBJECT",
+        "conditions": [
+            {
+                "expression": "APP",
+                "comparator": "=",
+                "value": "0x11f2aba728baaa4caba7025041000001",
+                "object_alias": "exface.Core.OBJECT"
+            }
+        ]
+    },
+    "rows_limit": null,
+    "rows_offset": 0,
+    "sorters": [
+        {
+            "attribute_alias": "CREATED_ON",
+            "direction": "ASC"
+        },
+        {
+            "attribute_alias": "UID",
+            "direction": "ASC"
+        }
+    ]
+}

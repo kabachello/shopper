@@ -1,0 +1,486 @@
+{
+    "object_alias": "exface.Core.OBJECT",
+    "columns": [
+        {
+            "name": "_EXPORT_SUMMARY",
+            "hidden": true,
+            "attribute_alias": "LABEL"
+        },
+        {
+            "name": "CREATED_ON",
+            "attribute_alias": "CREATED_ON"
+        },
+        {
+            "name": "MODIFIED_ON",
+            "attribute_alias": "MODIFIED_ON"
+        },
+        {
+            "name": "CREATED_BY_USER",
+            "attribute_alias": "CREATED_BY_USER"
+        },
+        {
+            "name": "MODIFIED_BY_USER",
+            "attribute_alias": "MODIFIED_BY_USER"
+        },
+        {
+            "name": "UID",
+            "attribute_alias": "UID"
+        },
+        {
+            "name": "READABLE_FLAG",
+            "attribute_alias": "READABLE_FLAG"
+        },
+        {
+            "name": "WRITABLE_FLAG",
+            "attribute_alias": "WRITABLE_FLAG"
+        },
+        {
+            "name": "COMMENTS",
+            "attribute_alias": "COMMENTS"
+        },
+        {
+            "name": "DOCS",
+            "attribute_alias": "DOCS"
+        },
+        {
+            "name": "NAME",
+            "attribute_alias": "NAME"
+        },
+        {
+            "name": "INHERIT_DATA_SOURCE_BASE_OBJECT",
+            "attribute_alias": "INHERIT_DATA_SOURCE_BASE_OBJECT"
+        },
+        {
+            "name": "DATA_SOURCE",
+            "attribute_alias": "DATA_SOURCE"
+        },
+        {
+            "name": "APP",
+            "attribute_alias": "APP"
+        },
+        {
+            "name": "SHORT_DESCRIPTION",
+            "attribute_alias": "SHORT_DESCRIPTION"
+        },
+        {
+            "name": "PARENT_OBJECT",
+            "attribute_alias": "PARENT_OBJECT"
+        },
+        {
+            "name": "DATA_ADDRESS_PROPS",
+            "attribute_alias": "DATA_ADDRESS_PROPS"
+        },
+        {
+            "name": "DEFAULT_EDITOR_UXON",
+            "attribute_alias": "DEFAULT_EDITOR_UXON"
+        },
+        {
+            "name": "ALIAS",
+            "attribute_alias": "ALIAS"
+        },
+        {
+            "name": "DATA_ADDRESS",
+            "attribute_alias": "DATA_ADDRESS"
+        }
+    ],
+    "rows": [
+        {
+            "_EXPORT_SUMMARY": "Offer [kabachello.Shopper.offer]",
+            "CREATED_ON": "2026-12-28 10:42:44",
+            "MODIFIED_ON": "2026-12-28 13:32:55",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f2a15608734546a156025041000001",
+            "READABLE_FLAG": 1,
+            "WRITABLE_FLAG": 1,
+            "COMMENTS": null,
+            "DOCS": null,
+            "NAME": "Offer",
+            "INHERIT_DATA_SOURCE_BASE_OBJECT": 1,
+            "DATA_SOURCE": "0x11f2b028522f2dfab028025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "SHORT_DESCRIPTION": "Unified buying opportunity combined from one or more shop offers",
+            "PARENT_OBJECT": null,
+            "DATA_ADDRESS_PROPS": null,
+            "DEFAULT_EDITOR_UXON": {
+                "widget_type": "Dialog",
+                "maximized": true,
+                "widgets": [
+                    {
+                        "widget_type": "Tabs",
+                        "tabs": [
+                            {
+                                "caption": "Offer",
+                                "widgets": [
+                                    {
+                                        "widget_type": "WidgetGroup",
+                                        "caption": "Offer",
+                                        "widgets": [
+                                            {
+                                                "attribute_alias": "id",
+                                                "widget_type": "InputHidden"
+                                            },
+                                            {
+                                                "attribute_alias": "name",
+                                                "width": "max"
+                                            },
+                                            {
+                                                "attribute_alias": "project"
+                                            },
+                                            {
+                                                "attribute_alias": "status"
+                                            },
+                                            {
+                                                "attribute_alias": "price"
+                                            },
+                                            {
+                                                "attribute_alias": "score_avg",
+                                                "widget_type": "ProgressBar",
+                                                "color_scale": {
+                                                    "0": "red",
+                                                    "50": "yellow",
+                                                    "70": "lightgreen",
+                                                    "85": "green"
+                                                }
+                                            },
+                                            {
+                                                "attribute_alias": "product_model"
+                                            },
+                                            {
+                                                "attribute_alias": "seller_name"
+                                            },
+                                            {
+                                                "attribute_alias": "seller_address"
+                                            },
+                                            {
+                                                "attribute_alias": "feedback",
+                                                "width": "max",
+                                                "height": 3
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "widget_type": "WidgetGroup",
+                                        "caption": "Requirements",
+                                        "widgets": [
+                                            {
+                                                "attribute_group_alias": "~CUSTOM~WRITABLE"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "widget_type": "WidgetGroup",
+                                        "caption": "AI analysis",
+                                        "widgets": [
+                                            {
+                                                "attribute_alias": "summary",
+                                                "widget_type": "Markdown",
+                                                "width": "max"
+                                            },
+                                            {
+                                                "attribute_alias": "risks",
+                                                "widget_type": "Markdown",
+                                                "width": "max"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "widget_type": "WidgetGroup",
+                                        "caption": "Description",
+                                        "widgets": [
+                                            {
+                                                "attribute_alias": "description",
+                                                "width": "max",
+                                                "height": 10
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "caption": "Scores",
+                                "widgets": [
+                                    {
+                                        "widget_type": "DataTable",
+                                        "object_alias": "kabachello.Shopper.offer_score",
+                                        "filters": [
+                                            {
+                                                "attribute_alias": "offer",
+                                                "hidden": true,
+                                                "required": true,
+                                                "comparator": "=="
+                                            }
+                                        ],
+                                        "columns": [
+                                            {
+                                                "attribute_alias": "criteria__LABEL"
+                                            },
+                                            {
+                                                "attribute_alias": "criteria__weight"
+                                            },
+                                            {
+                                                "attribute_alias": "score",
+                                                "cell_widget": {
+                                                    "widget_type": "ProgressBar",
+                                                    "color_scale": {
+                                                        "0": "red",
+                                                        "50": "yellow",
+                                                        "70": "lightgreen",
+                                                        "85": "green"
+                                                    }
+                                                }
+                                            },
+                                            {
+                                                "attribute_alias": "reasoning"
+                                            },
+                                            {
+                                                "attribute_alias": "feedback",
+                                                "editable": true
+                                            }
+                                        ],
+                                        "sorters": [
+                                            {
+                                                "attribute_alias": "criteria__sorter",
+                                                "direction": "asc"
+                                            }
+                                        ],
+                                        "buttons": [
+                                            {
+                                                "action_alias": "exface.Core.ShowObjectEditDialog",
+                                                "bind_to_double_click": true
+                                            },
+                                            {
+                                                "action_alias": "exface.Core.SaveData"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "caption": "Ads",
+                                "widgets": [
+                                    {
+                                        "widget_type": "DataTable",
+                                        "object_alias": "kabachello.Shopper.shop_offer",
+                                        "filters": [
+                                            {
+                                                "attribute_alias": "offer",
+                                                "hidden": true,
+                                                "required": true,
+                                                "comparator": "=="
+                                            }
+                                        ],
+                                        "columns": [
+                                            {
+                                                "attribute_alias": "shop__LABEL"
+                                            },
+                                            {
+                                                "attribute_alias": "title"
+                                            },
+                                            {
+                                                "attribute_alias": "price"
+                                            },
+                                            {
+                                                "attribute_alias": "status"
+                                            },
+                                            {
+                                                "attribute_alias": "created_on",
+                                                "caption": "Imported"
+                                            },
+                                            {
+                                                "attribute_alias": "last_seen_on"
+                                            },
+                                            {
+                                                "attribute_alias": "url"
+                                            }
+                                        ],
+                                        "sorters": [
+                                            {
+                                                "attribute_alias": "id",
+                                                "direction": "desc"
+                                            }
+                                        ],
+                                        "buttons": [
+                                            {
+                                                "action_alias": "exface.Core.ShowObjectEditDialog",
+                                                "bind_to_double_click": true
+                                            },
+                                            {
+                                                "caption": "Open ad",
+                                                "action": {
+                                                    "alias": "exface.Core.GoToUrl",
+                                                    "url": "[#url#]",
+                                                    "open_in_new_window": true
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "caption": "Images",
+                                "widgets": [
+                                    {
+                                        "widget_type": "ImageCarousel",
+                                        "object_alias": "kabachello.Shopper.offer_image",
+                                        "image_url_column_id": "image_url",
+                                        "columns": [
+                                            {
+                                                "attribute_alias": "image_url"
+                                            }
+                                        ],
+                                        "filters": [
+                                            {
+                                                "attribute_alias": "offer",
+                                                "hidden": true,
+                                                "required": true,
+                                                "comparator": "=="
+                                            }
+                                        ],
+                                        "sorters": [
+                                            {
+                                                "attribute_alias": "shop_offer",
+                                                "direction": "desc"
+                                            },
+                                            {
+                                                "attribute_alias": "sorter",
+                                                "direction": "asc"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "caption": "Messages",
+                                "widgets": [
+                                    {
+                                        "widget_type": "DataTable",
+                                        "object_alias": "kabachello.Shopper.offer_message",
+                                        "filters": [
+                                            {
+                                                "attribute_alias": "offer",
+                                                "hidden": true,
+                                                "required": true,
+                                                "comparator": "=="
+                                            }
+                                        ],
+                                        "columns": [
+                                            {
+                                                "attribute_alias": "sent_flag"
+                                            },
+                                            {
+                                                "attribute_alias": "sent_on"
+                                            },
+                                            {
+                                                "attribute_alias": "direction"
+                                            },
+                                            {
+                                                "attribute_alias": "channel"
+                                            },
+                                            {
+                                                "attribute_alias": "subject"
+                                            }
+                                        ],
+                                        "sorters": [
+                                            {
+                                                "attribute_alias": "created_on",
+                                                "direction": "desc"
+                                            }
+                                        ],
+                                        "buttons": [
+                                            {
+                                                "action_alias": "exface.Core.ShowObjectCreateDialog"
+                                            },
+                                            {
+                                                "action_alias": "exface.Core.ShowObjectEditDialog",
+                                                "bind_to_double_click": true
+                                            },
+                                            {
+                                                "action_alias": "exface.Core.DeleteObject"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "caption": "AI conversations",
+                                "widgets": [
+                                    {
+                                        "widget_type": "DataTable",
+                                        "object_alias": "kabachello.Shopper.offer_conversation",
+                                        "filters": [
+                                            {
+                                                "attribute_alias": "offer",
+                                                "hidden": true,
+                                                "required": true,
+                                                "comparator": "=="
+                                            }
+                                        ],
+                                        "columns": [
+                                            {
+                                                "attribute_alias": "ai_conversation__LABEL"
+                                            },
+                                            {
+                                                "attribute_alias": "created_on"
+                                            }
+                                        ],
+                                        "sorters": [
+                                            {
+                                                "attribute_alias": "created_on",
+                                                "direction": "desc"
+                                            }
+                                        ],
+                                        "buttons": [
+                                            {
+                                                "bind_to_double_click": true,
+                                                "action": {
+                                                    "alias": "exface.Core.ShowObjectInfoDialog",
+                                                    "object_alias": "axenox.GenAI.AI_CONVERSATION",
+                                                    "input_mapper": {
+                                                        "column_to_column_mappings": [
+                                                            {
+                                                                "from": "ai_conversation",
+                                                                "to": "UID"
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "ALIAS": "offer",
+            "DATA_ADDRESS": "offer"
+        }
+    ],
+    "totals_rows": [],
+    "filters": {
+        "operator": "AND",
+        "base_object_alias": "exface.Core.OBJECT",
+        "conditions": [
+            {
+                "expression": "APP",
+                "comparator": "=",
+                "value": "0x11f2aba728baaa4caba7025041000001",
+                "object_alias": "exface.Core.OBJECT"
+            }
+        ]
+    },
+    "rows_limit": null,
+    "rows_offset": 0,
+    "sorters": [
+        {
+            "attribute_alias": "CREATED_ON",
+            "direction": "ASC"
+        },
+        {
+            "attribute_alias": "UID",
+            "direction": "ASC"
+        }
+    ]
+}
