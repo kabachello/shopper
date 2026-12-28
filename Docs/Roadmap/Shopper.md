@@ -52,7 +52,7 @@ Table `project_requirement`:
 - data_type - alias of the type model (see definition behavior)
 - condition - e.g. `== 1`,  `= black`, `> 4,6` - requirement is met. If not specified, the requirement will not be part of the ranking
 - weight - to indicate the importance of a requirement. 
-- sorter - int to order the attributes when used in `~CUSTOM` attribute group. 
+- sorter - int to order the attributes when used in `~CUSTOM` attribute group. Use `OrderingBehavior` to populate this attribute automatcially.
 - attribute_groups - comma separated list of group aliases. 
 - model_property (bool) - set true to create a product model property from this requirement. 
 
@@ -88,7 +88,7 @@ The weighted average of all criteria results in the offer score.
 - name
 - description
 - weight
-- sorter
+- sorter - Use `OrderingBehavior` to populate this attribute automatcially.
 
 Create custom attributes from criteria score using `CustomAttributesLookupBehavior`. 
 
@@ -265,12 +265,12 @@ The scrapers will then visit each offer page and fetch details and images. These
 
 ##### MobileDeSearch
 
-- https://roundproxies.com/blog/scrape-mobile-de/
-- https://github.com/neuleo/mobile-de-mcp/
-
+- https://github.com/neuleo/mobile-de-mcp/ 
+	- sources copied to `/3rdParty/mobile-de-mcp-main` - remove after implementation!
 ##### KleinanzeigenDeSearch
 
 - https://github.com/elRicharde/KleinanzeigenScraper
+	- sources copied to `/3rdParty/KleinanzeigenScraper-main` - remove after implementation
 
 #### Email monitors
 
