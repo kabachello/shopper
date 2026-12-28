@@ -1,0 +1,11 @@
+# to exclude Obsidian's settings (including plugin and hotkey configurations)
+.obsidian/
+# PHPStorm
+.idea/
+# 3rd party code for inspiration
+3rdParty/
+
+/vendor/
+/composer.lock
+/.phpunit.result.cache
+/coverage/
