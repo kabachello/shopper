@@ -199,6 +199,8 @@ Not quite clear, how to deduplicate them in case of multiple sources? Maybe just
 
 Local extract of important information from a real shop ad. 
 
+- project_id - required, because manual shop offers have no offer source
+- offer_source_id - empty for manually created shop offers
 - shop_id
 - ad_no - local identifier of the ad in the concrete shop. Not necessarily unique! If the ad changes substantially, we will create a new shop offer with the same id
 - url
@@ -249,6 +251,19 @@ Each step should read the results of previous steps from the DB, so that each st
 
 Each step shall produce notes, that give users and insight on what was done. In particularly, each error must be logged as a separate note in addition to a regular log entry.
 
+#### Manual shop offer creation
+
+Not all shops will allow easy automatic imports, so there is always a fallback to manually creating shop offers and copy-pasting the contents from a regular browser.
+
+**Manual shop offers MUST be processed and analyzed by the agents exactly like imported ones.** They only skip the sourcing (extract) step and enter the ETL flow at the same point as scraped shop offers:
+
+- a manual shop offer is saved with status `10 imported` and `offer_source_id = NULL`, so the following steps (`OfferConstruction`, `OfferAiEnrichment`, `OfferAiAnalysis`) pick it up like any other unprocessed shop offer.
+- the project is set directly on the shop offer (`project_id`) because there is no offer source to derive it from.
+- the user only needs to provide the URL and paste the ad text into `description`. Everything else (price, seller, requirements, product model) may be left empty and will be extracted by the agents from the pasted text.
+- `ad_no` should be derived from the URL automatically if possible (e.g. `?id=453765159` for mobile.de), so that deduplication works for manual shop offers too.
+- since there is no structured metadata, `metadata_json` remains empty and agents MUST rely on `description`. Make sure, `description` can hold long texts.
+- none of the ETL steps may require an offer source or source-specific metadata to process a shop offer.
+
 ### Sourcing (extract)
 
 The flow starts with an extract step from `kabachello.Shopper.offer_source` to `kabachello.Shopper.shop_offer` based on the prototype `OfferSourcing`. This prototype will go through all offer sources of all projects, instantiate and run their prototypes. It will produce un-processed shop offers. 
@@ -265,6 +280,10 @@ The scrapers will then visit each offer page and fetch details and images. These
 
 ##### MobileDeSearch
 
+**Postponed** - use manual shop offer creation for mobile.de ads, that are not mirrored to Kleinanzeigen. 
+
+Tests (12.2026) showed, that mobile.de blocks all non-browser clients (HTTP 403 "Zugriff verweigert"): plain PHP/Guzzle, Python `curl_cffi` with browser impersonation and headless Chrome. Only a visible (non-headless) Chrome controlled via DevTools protocol (e.g. `dmore/chrome-mink-driver` from `axenox/bdt`) could read search results and details. This requires a desktop session, so it is not suitable for unattended server-side imports.
+
 - https://github.com/neuleo/mobile-de-mcp/ 
 	- sources copied to `/3rdParty/mobile-de-mcp-main` - remove after implementation!
 ##### KleinanzeigenDeSearch
@@ -278,7 +297,7 @@ We could enable email notifications to a special mailbox and query that via Imap
 
 #### Deduplication
 
-We need to quickly find out, if we already processed that shop ad. Before saving the shop offer we need to check, if one already exists with the same combination of shop and `ad_no`. If so, we need to check, if OT changed (that is probably source specific as we will need to compare title, description and probably som of the metadata). 
+We need to quickly find out, if we already processed that shop ad. Before saving the shop offer we need to check, if one already exists with the same combination of project, shop and `ad_no`. If so, we need to check, if OT changed (that is probably source specific as we will need to compare title, description and probably som of the metadata). 
 
 - if it is a new `ad_no` - create a new shop offer- if there are differences with an existing shop offer with the same `ad_no` - create a new shop offer for the same offer as the old one. 
 

@@ -1,7 +1,9 @@
 {
     "name": "kabachello/shopper",
     "require": {
-        "exface/core": "^1.0"
+        "exface/core": "^1.0",
+        "axenox/etl": "^1",
+        "axenox/genai": "^1"
     },
     "autoload": {
         "psr-4": {
