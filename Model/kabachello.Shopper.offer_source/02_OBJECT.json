@@ -87,7 +87,7 @@
         {
             "_EXPORT_SUMMARY": "Offer source [kabachello.Shopper.offer_source]",
             "CREATED_ON": "2026-12-28 10:42:37",
-            "MODIFIED_ON": "2026-12-28 13:29:19",
+            "MODIFIED_ON": "2026-12-28 16:45:11",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "UID": "0x11f2a344041b3b20a344025041000001",
@@ -107,33 +107,48 @@
                 "width": 2,
                 "widgets": [
                     {
-                        "attribute_alias": "project"
-                    },
-                    {
-                        "attribute_alias": "shop"
-                    },
-                    {
-                        "attribute_alias": "name",
-                        "width": "max"
-                    },
-                    {
-                        "attribute_alias": "disabled_flag"
-                    },
-                    {
-                        "attribute_alias": "prototype_path",
+                        "widget_type": "WidgetGroup",
                         "width": "max",
-                        "hint": "PHP class reading the source - e.g. kabachello/shopper/OfferSources/KleinanzeigenDeScraper.php"
+                        "widgets": [
+                            {
+                                "attribute_alias": "project"
+                            },
+                            {
+                                "attribute_alias": "shop"
+                            },
+                            {
+                                "attribute_alias": "name",
+                                "width": "max"
+                            },
+                            {
+                                "attribute_alias": "disabled_flag"
+                            },
+                            {
+                                "attribute_alias": "prototype",
+                                "id": "prototype_field",
+                                "width": "max"
+                            },
+                            {
+                                "attribute_alias": "description",
+                                "width": "max",
+                                "height": 3
+                            }
+                        ]
                     },
                     {
-                        "attribute_alias": "uxon_config",
+                        "widget_type": "WidgetGroup",
+                        "caption": "Configuration",
                         "width": "max",
-                        "height": 10,
-                        "hint": "Configuration of the prototype: e.g. the search URL"
-                    },
-                    {
-                        "attribute_alias": "description",
-                        "width": "max",
-                        "height": 3
+                        "height": "max",
+                        "widgets": [
+                            {
+                                "attribute_alias": "uxon_config",
+                                "widget_type": "InputUxon",
+                                "hide_caption": true,
+                                "height": "100%",
+                                "root_prototype": "=prototype_field"
+                            }
+                        ]
                     }
                 ]
             },

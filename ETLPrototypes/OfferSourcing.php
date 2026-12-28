@@ -19,7 +19,7 @@ use kabachello\Shopper\Interfaces\OfferSources\ShopOfferSnapshotInterface;
  * 
  * This is the first (extract) step of the Shopper offer flow. Use `kabachello.Shopper.offer_source` as
  * from-object and `kabachello.Shopper.shop_offer` as to-object. For every enabled offer source the step 
- * instantiates the prototype from `prototype_path` with its `uxon_config` and processes all ads found:
+ * instantiates the prototype (see `kabachello.Shopper.offer_source_prototype`) with its `uxon_config` and processes all ads found:
  * 
  * - **new ads** (no shop offer with the same project, shop and ad number yet) - the details page is 
  * read and a new shop offer is created with status `10 imported`.
@@ -105,7 +105,7 @@ class OfferSourcing extends AbstractShopperStep
         $config = trim($sourceRow['uxon_config'] ?? '');
         $source = OfferSourceFactory::createFromPrototypePath(
             $this->getWorkbench(), 
-            $sourceRow['prototype_path'], 
+            $sourceRow['prototype'], 
             UxonObject::fromJson($config !== '' ? $config : '{}')
         );
         
@@ -170,7 +170,7 @@ class OfferSourcing extends AbstractShopperStep
     protected function readOfferSources() : DataSheetInterface
     {
         $ds = DataSheetFactory::createFromObject($this->getFromObject());
-        $ds->getColumns()->addMultiple(['id', 'name', 'project', 'shop', 'prototype_path', 'uxon_config']);
+        $ds->getColumns()->addMultiple(['id', 'name', 'project', 'shop', 'prototype', 'uxon_config']);
         $ds->getFilters()->addConditionFromString('disabled_flag', 0, '==');
         $ds->getSorters()->addFromString('id', 'ASC');
         $ds->dataRead();

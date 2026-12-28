@@ -483,7 +483,7 @@
         {
             "_EXPORT_SUMMARY": "Sent [sent_flag]",
             "CREATED_ON": "2026-12-28 12:01:28",
-            "MODIFIED_ON": "2026-12-28 12:01:28",
+            "MODIFIED_ON": "2026-12-28 16:50:43",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "UID": "0x11f2b928082fcd24b928025041000001",
@@ -509,7 +509,7 @@
             "ABBREVIATION": null,
             "ALIAS": "sent_flag",
             "DATATYPE": "0x37000000000000000000000000000000",
-            "DATA_ADDRESS": "CASE WHEN [#~alias#].sent_on IS NULL THEN 0 ELSE 1 END",
+            "DATA_ADDRESS": "(CASE WHEN [#~alias#].sent_on IS NULL THEN 0 ELSE 1 END)",
             "OBJECT": "0x11f28736126b8f228736025041000001",
             "FORMATTER": null,
             "DISPLAYORDER": null,

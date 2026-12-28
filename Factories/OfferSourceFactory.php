@@ -9,7 +9,7 @@ use exface\Core\Interfaces\WorkbenchInterface;
 use kabachello\Shopper\Interfaces\OfferSources\OfferSourceInterface;
 
 /**
- * Instantiates offer source prototypes from the `prototype_path` and `uxon_config` of offer sources
+ * Instantiates offer source prototypes from the `prototype` and `uxon_config` of offer sources
  * 
  * @author Andrej Kabachnik
  */

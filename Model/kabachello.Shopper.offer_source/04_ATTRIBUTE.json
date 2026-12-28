@@ -481,9 +481,9 @@
             "CUSTOM_DATA_TYPE": null
         },
         {
-            "_EXPORT_SUMMARY": "Prototype path [prototype_path]",
+            "_EXPORT_SUMMARY": "Prototype [prototype]",
             "CREATED_ON": "2026-12-28 10:44:16",
-            "MODIFIED_ON": "2026-12-28 11:59:13",
+            "MODIFIED_ON": "2026-12-28 16:45:09",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "UID": "0x11f2b5773f557f84b577025041000001",
@@ -500,15 +500,15 @@
             "DELETE_WITH_RELATED_OBJECT": null,
             "DEFAULT_DISPLAY_UXON": null,
             "COMMENTS": null,
-            "NAME": "Prototype path",
+            "NAME": "Prototype",
             "RELATION_CARDINALITY": "",
             "TYPE": "D",
             "COPYABLEFLAG": 1,
             "ICON": null,
             "ICON_SET": null,
             "ABBREVIATION": null,
-            "ALIAS": "prototype_path",
-            "DATATYPE": "0x11ea0150468cbe73b7580205857feb80",
+            "ALIAS": "prototype",
+            "DATATYPE": "0x30000000000000000000000000000000",
             "DATA_ADDRESS": "prototype_path",
             "OBJECT": "0x11f2a344041b3b20a344025041000001",
             "FORMATTER": null,
@@ -518,15 +518,17 @@
             "HIDDENFLAG": 0,
             "EDITABLEFLAG": 1,
             "REQUIREDFLAG": 1,
-            "RELATED_OBJ": null,
+            "RELATED_OBJ": "0x11f2bfdde66cee8ebfdd025041000001",
             "SORTERPOS": null,
             "SORTERDIR": null,
             "RELATED_OBJ_ATTR": null,
-            "SHORT_DESCRIPTION": "",
+            "SHORT_DESCRIPTION": "PHP class reading the source - see offer source prototypes",
             "DATA_ADDRESS_PROPS": null,
             "DEFAULT_VALUE": null,
             "FIXED_VALUE": null,
-            "CUSTOM_DATA_TYPE": null
+            "CUSTOM_DATA_TYPE": {
+                "length_max": 400
+            }
         }
     ],
     "totals_rows": [],
