@@ -7,6 +7,7 @@ use axenox\GenAI\Interfaces\AiResponseInterface;
 use exface\Core\DataTypes\BooleanDataType;
 use exface\Core\Exceptions\RuntimeException;
 use exface\Core\Factories\DataSheetFactory;
+use exface\Core\Interfaces\DataSheets\DataSheetInterface;
 use GuzzleHttp\Psr7\ServerRequest;
 
 /**
@@ -37,16 +38,20 @@ abstract class AbstractAiStep extends AbstractShopperStep
      * Sends the prompt to the agent and returns its response
      * 
      * @param string $text
+     * @param DataSheetInterface|null $inputData Context for the agent's input placeholders and concepts
      * @throws RuntimeException if the agent does not answer with a JSON
      * @return AiResponseInterface
      */
-    protected function callAgent(string $text) : AiResponseInterface
+    protected function callAgent(string $text, ?DataSheetInterface $inputData = null) : AiResponseInterface
     {
         $workbench = $this->getWorkbench();
         $agent = AiFactory::createAgentFromString($workbench, $this->getAgentAlias());
         // An empty request prevents the prompt from importing parameters of the current HTTP request
         $prompt = new AiPrompt($workbench, null, new ServerRequest('POST', '/'));
         $prompt->setPrompt($text);
+        if ($inputData !== null) {
+            $prompt->setInputData($inputData);
+        }
         $response = $agent->handle($prompt);
         $json = $response->getJson();
         if (empty($json) || (count($json) === 1 && array_key_exists('message', $json))) {

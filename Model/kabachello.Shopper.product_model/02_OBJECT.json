@@ -87,7 +87,7 @@
         {
             "_EXPORT_SUMMARY": "Product model [kabachello.Shopper.product_model]",
             "CREATED_ON": "2026-12-28 10:42:41",
-            "MODIFIED_ON": "2026-12-30 12:50:42",
+            "MODIFIED_ON": "2026-12-30 14:14:32",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "UID": "0x11f29f0d066705309f0d025041000001",
@@ -127,6 +127,9 @@
                                             },
                                             {
                                                 "attribute_alias": "model_name"
+                                            },
+                                            {
+                                                "attribute_alias": "model_revision"
                                             },
                                             {
                                                 "attribute_alias": "model_suffix"

@@ -135,7 +135,22 @@ Using separate prototypes is probably the quickest way to start. In future, we c
 
 #### Product category
 
-List of different product categories: car, TV, etc. In future, this can be used for some config options, that are different per category. 
+List of different product categories: car, TV, etc. Edit a category in Products to set
+`offer_enrichment_instructions`: Markdown guidance for relevance, requirement extraction
+and model identity. Empty instructions use the generic enrichment rules.
+
+The enrichment agent references the named `category_offer_enrichment` concept in its
+instructions and configuration. It uses the existing `DataPrintoutConcept` to load only
+the current project's category, using `~input:product_category` from the project context
+passed by the ETL step. Projects without a category load no category guidance.
+
+For example, a car category can define generation separately from the canonical
+`model_revision` values `pre-facelift` and `facelift 2021`. Ask for visible evidence
+(headlights, grille, bumpers, rear lights, dashboard) and an explanation of uncertainty.
+Registration year supports identification but does not prove a revision. Modified or
+replacement parts and conflicting photos must not become guessed revisions. Put these
+rules in category instructions, not in the generic agent. This guidance does not itself
+attach images; image transport is a separate concern.
 
 #### Shop
 
@@ -150,21 +165,28 @@ While agents do deeper research, they will collect knowledge about each model he
 We can also collect user opinion on each model and rate it in turms of suitability. 
 
 - project_id
-- Model_number - unique identifier of model. Depends on the product ccategory and the manufacturer.  We could use `<hsn>/<tsn>` for cars but can be left empty too
+- model_number - manufacturer/category identifier, potentially shared by revisions; optional
 - model_name - e.g. `5008`
+- model_revision - category-defined design or hardware revision, e.g. `facelift 2021`;
+  empty means unknown or not applicable, never implicitly pre-facelift
 - model_suffix - e.g. `EAT8 1.6 BlueHDI`
 - product_category_id
 - manufacturer_id - e.g. id of `Peugeot`
 - manufactured_from_year
 - manufactured_to_year
 - properties_json
-- `LABEL` - concat manufacturer name, model name and suffix
+- `LABEL` - concat manufacturer name, model name, revision and technical suffix
 - AI analysis fields
 	- summary - user-oriented explanation of what makes up this model
 	- verdict - good choice if what?
 	- relevance - very low (-2), low, medium (0), high, very high (2)
 	- riscs
 	- notes - agents should store their knowledge about the model here
+
+Enrichment returns and persists `model_revision` separately from the technical suffix.
+Different revisions do not merge, even with the same model number or an explicit known
+model ID. A known revision does not match an unknown one. Existing models keep an empty
+revision until identified; no revision is inferred from old production-year ranges.
 
 Example properties:
 

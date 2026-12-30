@@ -31,6 +31,11 @@ use kabachello\Shopper\Common\RequirementAssessment;
  * - the product model: either an existing one or the data for a new one, which is then created automatically
  * (including the manufacturer if needed)
  * 
+ * The project is passed as input context. The default agent's `category_offer_enrichment` concept reads
+ * `offer_enrichment_instructions` from its product category. Use those instructions for category-specific
+ * identification rules. Model revisions are separate from technical variants: different revisions, or a
+ * known and an unknown revision, never match even through an explicit model ID or shared model number.
+ * 
  * Requirements marked as model properties are copied from the offer to the model if the model does not know 
  * them yet - and vice versa: offers inherit missing values from their model.
  * 
@@ -162,7 +167,10 @@ class OfferAiEnrichment extends AbstractAiStep
         $offer['requirement_assessments'] = $this->readRequirementAssessments($row['offer']);
         $models = $this->readProductModels($row['project']);
         
-        $response = $this->callAgent($this->buildPrompt($project, $requirements, $models, $row, $offer));
+        $context = DataSheetFactory::createFromObjectIdOrAlias($this->getWorkbench(), 'kabachello.Shopper.project');
+        // Zero cannot identify a category and prevents an empty filter from loading unrelated guidance.
+        $context->addRow(['id' => $project['id'], 'product_category' => $project['product_category'] ?: 0]);
+        $response = $this->callAgent($this->buildPrompt($project, $requirements, $models, $row, $offer), $context);
         $json = $response->getJson();
         $this->linkConversation($row['offer'], $response->getConversationId());
         
@@ -284,7 +292,7 @@ class OfferAiEnrichment extends AbstractAiStep
     {
         $ds = DataSheetFactory::createFromObjectIdOrAlias($this->getWorkbench(), 'kabachello.Shopper.product_model');
         $ds->getColumns()->addMultiple([
-            'id', 'label', 'model_number', 'model_name', 'model_suffix', 'manufacturer__name', 
+            'id', 'label', 'model_number', 'model_name', 'model_revision', 'model_suffix', 'manufacturer__name',
             'manufactured_from_year', 'manufactured_to_year'
         ]);
         $ds->getFilters()->addConditionFromString('project', $projectId, '==');
@@ -330,9 +338,10 @@ class OfferAiEnrichment extends AbstractAiStep
         if (empty($models)) {
             $md .= "No product models known yet.\n";
         } else {
-            $md .= "| id | model | model number | built from | built to |\n|---|---|---|---|---|\n";
+            $md .= "| id | model | revision | model number | built from | built to |\n|---|---|---|---|---|---|\n";
             foreach ($models as $model) {
-                $md .= "| {$model['id']} | {$model['label']} | " . ($model['model_number'] ?? '') . ' | ' 
+                $revision = str_replace(["\n", '|'], [' ', '/'], $model['model_revision'] ?? '(unknown / not applicable)');
+                $md .= "| {$model['id']} | {$model['label']} | {$revision} | " . ($model['model_number'] ?? '') . ' | '
                     . ($model['manufactured_from_year'] ?? '') . ' | ' . ($model['manufactured_to_year'] ?? '') . " |\n";
             }
         }
@@ -411,8 +420,8 @@ class OfferAiEnrichment extends AbstractAiStep
         if (empty($data)) {
             return null;
         }
-        $existingId = $data['existing_model_id'] ?? null;
-        if ($existingId !== null && in_array((string) $existingId, array_map('strval', array_column($models, 'id')), true)) {
+        $existingId = static::findMatchingProductModelId($models, $data);
+        if ($existingId !== null) {
             return $existingId;
         }
         $modelName = AbstractOfferSource::normalizeText($data['model_name'] ?? '');
@@ -420,21 +429,9 @@ class OfferAiEnrichment extends AbstractAiStep
             return null;
         }
         $manufacturer = AbstractOfferSource::normalizeText($data['manufacturer'] ?? '');
+        $revision = AbstractOfferSource::normalizeText($data['model_revision'] ?? '');
         $suffix = AbstractOfferSource::normalizeText($data['model_suffix'] ?? '');
         $number = AbstractOfferSource::normalizeText($data['model_number'] ?? '');
-        
-        // Avoid duplicates if the AI describes a known model instead of referencing it
-        foreach ($models as $model) {
-            if ($number !== '' && mb_strtolower($number) === mb_strtolower($model['model_number'] ?? '')) {
-                return $model['id'];
-            }
-            if (mb_strtolower($modelName) === mb_strtolower($model['model_name'] ?? '')
-                && mb_strtolower($suffix) === mb_strtolower($model['model_suffix'] ?? '')
-                && mb_strtolower($manufacturer) === mb_strtolower($model['manufacturer__name'] ?? '')
-            ) {
-                return $model['id'];
-            }
-        }
         
         $ds = DataSheetFactory::createFromObjectIdOrAlias($this->getWorkbench(), 'kabachello.Shopper.product_model');
         $ds->addRow([
@@ -442,6 +439,7 @@ class OfferAiEnrichment extends AbstractAiStep
             'product_category' => $project['product_category'] ?? null,
             'manufacturer' => $manufacturer !== '' ? $this->findOrCreateManufacturer($manufacturer, $transaction) : null,
             'model_name' => mb_substr($modelName, 0, 100),
+            'model_revision' => $revision !== '' ? $revision : null,
             'model_suffix' => $suffix !== '' ? mb_substr($suffix, 0, 200) : null,
             'model_number' => $number !== '' ? mb_substr($number, 0, 50) : null,
             'manufactured_from_year' => $data['manufactured_from_year'] ?? null,
@@ -449,6 +447,48 @@ class OfferAiEnrichment extends AbstractAiStep
         ]);
         $ds->dataCreate(false, $transaction);
         return $ds->getUidColumn()->getValue(0);
+    }
+
+    /**
+     * Finds a known model without merging different or unknown revisions.
+     *
+     * Explicit IDs and model numbers are shortcuts only within the same revision.
+     * Empty revisions remain compatible with legacy models, but never with a known revision.
+     *
+     * @param array[] $models Models from the current project
+     * @param array $data Model identity returned by the agent
+     * @return mixed|null
+     */
+    protected static function findMatchingProductModelId(array $models, array $data)
+    {
+        $revision = mb_strtolower(AbstractOfferSource::normalizeText($data['model_revision'] ?? ''));
+        $models = array_filter($models, static function (array $model) use ($revision) : bool {
+            return $revision === mb_strtolower(AbstractOfferSource::normalizeText($model['model_revision'] ?? ''));
+        });
+        foreach ($models as $model) {
+            if (isset($data['existing_model_id']) && (string) $data['existing_model_id'] === (string) $model['id']) {
+                return $model['id'];
+            }
+        }
+        $name = AbstractOfferSource::normalizeText($data['model_name'] ?? '');
+        if ($name === '') {
+            return null;
+        }
+        $manufacturer = AbstractOfferSource::normalizeText($data['manufacturer'] ?? '');
+        $suffix = AbstractOfferSource::normalizeText($data['model_suffix'] ?? '');
+        $number = AbstractOfferSource::normalizeText($data['model_number'] ?? '');
+        foreach ($models as $model) {
+            if ($number !== '' && mb_strtolower($number) === mb_strtolower($model['model_number'] ?? '')) {
+                return $model['id'];
+            }
+            if (mb_strtolower($name) === mb_strtolower($model['model_name'] ?? '')
+                && mb_strtolower($suffix) === mb_strtolower($model['model_suffix'] ?? '')
+                && mb_strtolower($manufacturer) === mb_strtolower($model['manufacturer__name'] ?? '')
+            ) {
+                return $model['id'];
+            }
+        }
+        return null;
     }
     
     /**

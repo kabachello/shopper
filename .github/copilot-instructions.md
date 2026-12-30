@@ -14,3 +14,9 @@ The platform core is available in `<installation_path>/vendor/exface/core`. All 
 - Ask the **Workbench code reviewer** agent to review your changes and fix issues required for completion before you report your task as done.
 - Use local **workbench MCP servers** to access (in particular to write!) model data!
 
+## Testing
+
+Follow the [Core testing instructions](../../../exface/core/.github/instructions/testing.instructions.md),
+including targeted tests during implementation and combined affected-suite validation
+once the implementation is stable.
+

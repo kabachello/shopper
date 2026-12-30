@@ -87,7 +87,7 @@
         {
             "_EXPORT_SUMMARY": "Product category [kabachello.Shopper.product_category]",
             "CREATED_ON": "2026-12-28 10:42:14",
-            "MODIFIED_ON": "2026-12-28 10:45:40",
+            "MODIFIED_ON": "2026-12-30 14:16:47",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "UID": "0x11f2ba46f630fd92ba46025041000001",
@@ -102,7 +102,24 @@
             "SHORT_DESCRIPTION": "Categories of products: car, TV, insurance, etc.",
             "PARENT_OBJECT": null,
             "DATA_ADDRESS_PROPS": null,
-            "DEFAULT_EDITOR_UXON": null,
+            "DEFAULT_EDITOR_UXON": {
+                "widget_type": "Dialog",
+                "widgets": [
+                    {
+                        "attribute_alias": "name"
+                    },
+                    {
+                        "attribute_alias": "description",
+                        "width": "max"
+                    },
+                    {
+                        "attribute_alias": "offer_enrichment_instructions",
+                        "width": "max",
+                        "height": 12,
+                        "hint": "Category-specific guidance for the offer enrichment agent. Define relevance, requirement extraction and product identity, including canonical model revisions. Leave empty to use generic instructions. These instructions do not replace the agent's response schema or uncertainty rules."
+                    }
+                ]
+            },
             "ALIAS": "product_category",
             "DATA_ADDRESS": "product_category"
         }
