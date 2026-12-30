@@ -35,13 +35,13 @@ The objective is what we need to buy: a car, a TV, a bicilce, etc. Here we descr
 
 #### Project requirements
 
-Generic attribute definitions for JSON attributes of offers. Each project has its own set of proerties. 
+Generic attribute definitions for offers. Each project has its own set of properties.
 
 Users should define requirements for most important things they want to see in every offer and add weights to define criticality, e.g.:
 
 - Bluetooth (`== 1` critical)
 - Age (`< 10`, high)
-Each requirement will become a generic atteibute  for an offer. 
+Each requirement becomes a custom attribute of an offer, backed by an assessment row.
 
 Table `project_requirement`:
 
@@ -49,9 +49,10 @@ Table `project_requirement`:
 - name
 - name_short - abbreviation of the generated attribute (e.g. for narrow column headers). The name is used if empty.
 - description
-- alias - name of the JSON property to save the value in offers `requirements_json`
+- alias - custom attribute alias, resolved through the requirement assessment lookup
+- group - display group in the requirements tables, separate from attribute groups
 - data_type - alias of the type model (see definition behavior)
-- condition - e.g. `== 1`,  `= black`, `> 4,6` - requirement is met. If not specified, the requirement will not be part of the ranking
+- condition - desired condition assessed by AI, e.g. `== 1`, `= black`, `> 4,6`; use weight 0 to exclude a requirement from ranking
 - weight - to indicate the importance of a requirement: `0` not ranked (informational only - e.g. HSN/TSN), `1` low ... `4` critical. 
 - sorter - int to order the attributes when used in `~CUSTOM` attribute group. Use `OrderingBehavior` to populate this attribute automatcially.
 - attribute_groups - comma separated list of group aliases. 
@@ -59,7 +60,18 @@ Table `project_requirement`:
 
 Some requirements can be marked as model properties. This will make them get stored on model level too. This allows to rank models too and also allows to copy these values from the model if an offer does not explicitly contain them, but a model can be determined. 
 
-Give the requirements object the `CustomAttributeDefinitionBehavior` and use `CustomAttributesJsonBehavior` on offers and product models to generate attributes for each requirement and save their values in `requirements_json`. 
+The requirements object uses `CustomAttributeDefinitionBehavior`. Offers use
+`CustomAttributesLookupBehavior` to expose assessment values as custom attributes,
+including reading, filtering and sorting. The lookup overrides the definition's
+`data_address` with an empty value, so aliases are not treated as physical offer
+columns. Product models continue using `CustomAttributesJsonBehavior` for their
+shared model properties.
+
+Separate lookup configurations handle numeric and text requirements. Both the
+definition filters and value-sheet filters must use matching type selections:
+numbers use the calculated numeric value for comparisons, while text keeps its
+original value. Stored canonical decimals are restored without localized-text
+parsing during re-enrichment.
 
 Example requirements for cars:
 
@@ -83,7 +95,8 @@ Rating criteria for this project. Criteria are evaluated per offer. The score is
 
 Criteria a weighted. Some are more important then others. 
 
-The weighted average of all criteria results in the offer score. 
+The weighted average of all criteria results in `score_criteria`, one component
+of the offer's total score.
 
 Deleting a criterion also deletes its dependent offer scores. Custom score
 lookups exclude legacy scores whose criterion no longer exists.
@@ -185,12 +198,44 @@ Offer sources are mirrored into shop offers add the combined into a unified offe
 - city - city where the offer is located
 - price
 - status
-- requirements_json
+- requirements_json - retained only for migration recovery; no longer written
 - analysis attributes filled by AI
 	- summary 
 	- riscs
-- score_avg - use an SQL data address to calculate the average of all `offer_score`
+- score_requirements - weighted requirement fulfilment
+- score_criteria - weighted average of `offer_score` (formerly `score_avg`)
+- score_total - `(score_requirements + 2 * score_criteria) / 3`; default descending sort
 - feedback - what the user likes/dislikes. This can be used by agents to further improve their analysis
+
+Requirement weights are low 1, medium 2, high 3 and critical 4. Unranked
+requirements have no score or fulfilment indicator and are excluded completely,
+including from the 25% fallback. Unknown fulfilment of ranked requirements
+remains NULL in storage and counts as 25% for ranking. Any critical requirement assessed at 0% forces
+`score_requirements` to 0%. If an entire score component is unavailable, the total
+uses the available component; if both are unavailable, the total is NULL.
+
+#### Offer requirement assessment
+
+Table `offer_requirement_score` stores one row per offer and project requirement:
+
+- offer_id
+- project_requirement_id
+- value - typed custom attribute value stored as text
+- score - percentage from 0 to 100, including partial fulfilment; NULL if unknown
+- comment - important AI side notes, especially for incomplete fulfilment
+- feedback - mandatory explanation for a manual override
+
+The offer editor shows every requirement in a separate Requirements tab, grouped
+by `project_requirement__group`, with fulfilment and manual-override indicators.
+The Override action requires feedback and preserves the user's assessment during
+subsequent enrichment. A score is required only for ranked requirements. Saving
+refreshes the score summary separately, preserving unsaved offer edits.
+AI enrichment cannot erase an existing known assessment
+with an unknown response. New offers and requirements initialize missing
+assessment rows automatically.
+
+The migration preserves existing values without inventing fulfilment scores.
+Existing offers receive those scores on their next AI enrichment.
 
 #### Offer images
 

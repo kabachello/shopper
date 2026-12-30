@@ -119,6 +119,22 @@
             "DESCRIPTION": "",
             "DISABLED_FLAG": 0,
             "PRIORITY": null
+        },
+        {
+            "_EXPORT_SUMMARY": "Initialize requirement assessments",
+            "CREATED_ON": "2026-12-30 12:45:57",
+            "MODIFIED_ON": "2026-12-30 12:45:57",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f2b85d93c6f4a4b85d025041000001",
+            "BEHAVIOR": "kabachello/shopper/Behaviors/OfferRequirementScoresBehavior.php",
+            "CONFIG_UXON": null,
+            "OBJECT": "0x11f2816cff197c86816c025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "NAME": "Initialize requirement assessments",
+            "DESCRIPTION": null,
+            "DISABLED_FLAG": 0,
+            "PRIORITY": null
         }
     ],
     "totals_rows": [],

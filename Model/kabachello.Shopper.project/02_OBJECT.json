@@ -87,9 +87,9 @@
         {
             "_EXPORT_SUMMARY": "Project [kabachello.Shopper.project]",
             "CREATED_ON": "2026-12-28 10:42:25",
-            "MODIFIED_ON": "2026-12-28 21:05:35",
+            "MODIFIED_ON": "2026-12-30 12:50:42",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
-            "MODIFIED_BY_USER": "0x31000000000000000000000000000000",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "UID": "0x11f2b6cffcf5d170b6cf025041000001",
             "READABLE_FLAG": 1,
             "WRITABLE_FLAG": 1,
@@ -142,6 +142,11 @@
                                         "widget_type": "DataTable",
                                         "object_alias": "kabachello.Shopper.project_requirement",
                                         "paginate": false,
+                                        "row_grouper": {
+                                            "group_by_attribute_alias": "group",
+                                            "expand_groups": "all",
+                                            "show_counter": true
+                                        },
                                         "filters": [
                                             {
                                                 "attribute_alias": "project",
@@ -153,6 +158,9 @@
                                         "columns": [
                                             {
                                                 "attribute_alias": "sorter"
+                                            },
+                                            {
+                                                "attribute_alias": "group"
                                             },
                                             {
                                                 "attribute_alias": "name"
@@ -180,6 +188,10 @@
                                             }
                                         ],
                                         "sorters": [
+                                            {
+                                                "attribute_alias": "group",
+                                                "direction": "asc"
+                                            },
                                             {
                                                 "attribute_alias": "sorter",
                                                 "direction": "asc"

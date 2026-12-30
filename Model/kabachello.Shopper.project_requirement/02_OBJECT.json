@@ -87,9 +87,9 @@
         {
             "_EXPORT_SUMMARY": "Project requirement [kabachello.Shopper.project_requirement]",
             "CREATED_ON": "2026-12-28 10:42:28",
-            "MODIFIED_ON": "2026-12-28 17:19:22",
+            "MODIFIED_ON": "2026-12-30 12:49:06",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
-            "MODIFIED_BY_USER": "0x31000000000000000000000000000000",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "UID": "0x11f2816cff197c86816c025041000001",
             "READABLE_FLAG": 1,
             "WRITABLE_FLAG": 1,
@@ -115,6 +115,9 @@
                     },
                     {
                         "attribute_alias": "name_short"
+                    },
+                    {
+                        "attribute_alias": "group"
                     },
                     {
                         "attribute_alias": "model_property_flag"

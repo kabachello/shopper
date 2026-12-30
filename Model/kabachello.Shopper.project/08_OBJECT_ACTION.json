@@ -67,9 +67,9 @@
         {
             "_EXPORT_SUMMARY": "Project: Quick Edit [ProjectRequirementsQuickEditDialog]",
             "CREATED_ON": "2026-12-28 21:05:09",
-            "MODIFIED_ON": "2026-12-28 21:05:09",
+            "MODIFIED_ON": "2026-12-30 12:50:11",
             "CREATED_BY_USER": "0x31000000000000000000000000000000",
-            "MODIFIED_BY_USER": "0x31000000000000000000000000000000",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "UID": "0x11f28a1efb8402ba8a1e025041000001",
             "OBJECT": "0x11f2b6cffcf5d170b6cf025041000001",
             "ACTION_PROTOTYPE": "exface/core/Actions/ShowDialog.php",
@@ -127,6 +127,9 @@
                                 },
                                 {
                                     "attribute_alias": "name_short"
+                                },
+                                {
+                                    "attribute_alias": "group"
                                 },
                                 {
                                     "attribute_alias": "alias"

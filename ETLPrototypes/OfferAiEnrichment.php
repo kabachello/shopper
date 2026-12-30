@@ -8,6 +8,7 @@ use exface\Core\Factories\DataSheetFactory;
 use exface\Core\Interfaces\DataSheets\DataSheetInterface;
 use kabachello\Shopper\Common\ETL\AbstractAiStep;
 use kabachello\Shopper\Common\OfferSources\AbstractOfferSource;
+use kabachello\Shopper\Common\RequirementAssessment;
 
 /**
  * Lets an AI agent check the relevance of shop offers, extract their requirement values and assign product models
@@ -25,7 +26,8 @@ use kabachello\Shopper\Common\OfferSources\AbstractOfferSource;
  * - general data of the ad (title, price, seller) - only used to fill empty fields of the shop offer and the
  * offer, which is important for manually entered ads
  * - the city from the seller address or ad data - saved directly on the offer only if its city is empty
- * - values for all requirements it can find - they are saved in `requirements_json` of the offer
+ * - requirement values, fulfilment percentages and important comments - saved in `offer_requirement_score`
+ * - unknown fulfilment remains NULL and counts as 25% in ranking; user overrides with feedback are preserved
  * - the product model: either an existing one or the data for a new one, which is then created automatically
  * (including the manufacturer if needed)
  * 
@@ -157,6 +159,7 @@ class OfferAiEnrichment extends AbstractAiStep
         $project = $this->getProject($row['project']);
         $requirements = $this->getRequirements($row['project']);
         $offer = $this->readOffer($row['offer']);
+        $offer['requirement_assessments'] = $this->readRequirementAssessments($row['offer']);
         $models = $this->readProductModels($row['project']);
         
         $response = $this->callAgent($this->buildPrompt($project, $requirements, $models, $row, $offer));
@@ -179,17 +182,23 @@ class OfferAiEnrichment extends AbstractAiStep
         $transaction = $this->getWorkbench()->data()->startTransaction();
         try {
             // Requirement values
-            $values = json_decode($offer['requirements_json'] ?? '', true) ?: [];
-            $types = array_column($requirements, 'data_type', 'alias');
+            $assessments = $offer['requirement_assessments'];
+            $definitions = array_column($requirements, null, 'alias');
             foreach (($json['requirements'] ?? []) as $item) {
                 $alias = $item['alias'] ?? null;
-                if ($alias === null || ! array_key_exists($alias, $types)) {
-                    continue;
+                if ($alias === null || ! array_key_exists($alias, $definitions)) {
+                    throw new RuntimeException('AI returned an unknown requirement alias');
                 }
-                $value = static::castRequirementValue($types[$alias], $item['value'] ?? null);
-                if ($value !== null) {
-                    $values[$alias] = $value;
-                }
+                $assessments[$alias] = RequirementAssessment::mergeAgentResult(
+                    $assessments[$alias] ?? [],
+                    static::castRequirementValue($definitions[$alias]['data_type'], $item['value'] ?? null),
+                    $definitions[$alias]['weight'] > 0 ? ($item['score'] ?? null) : null,
+                    $item['comment'] ?? null
+                );
+            }
+            $values = [];
+            foreach ($assessments as $alias => $assessment) {
+                $values[$alias] = RequirementAssessment::restoreValue($definitions[$alias]['data_type'], $assessment['value'] ?? null);
             }
             
             // Product model
@@ -197,13 +206,13 @@ class OfferAiEnrichment extends AbstractAiStep
             if ($modelId !== null) {
                 $values = $this->syncModelProperties($modelId, $requirements, $values, $transaction);
             }
+            $this->saveRequirementAssessments($offer['id'], $requirements, $assessments, $values, $transaction);
             
             // Offer
             $relevant = ($json['relevant'] ?? true) !== false;
             $offerRow = [
                 'id' => $offer['id'],
                 'modified_on' => $offer['modified_on'],
-                'requirements_json' => empty($values) ? null : static::encodeJson($values),
                 'product_model' => $modelId ?? $offer['product_model'],
                 'status' => $this->getNextOfferStatus((int) $offer['status'], $relevant)
             ];
@@ -258,7 +267,7 @@ class OfferAiEnrichment extends AbstractAiStep
     {
         $ds = DataSheetFactory::createFromObjectIdOrAlias($this->getWorkbench(), 'kabachello.Shopper.offer');
         $ds->getColumns()->addFromSystemAttributes();
-        $ds->getColumns()->addMultiple(['name', 'price', 'seller_name', 'seller_address', 'city', 'requirements_json', 'product_model', 'status']);
+        $ds->getColumns()->addMultiple(['name', 'price', 'seller_name', 'seller_address', 'city', 'product_model', 'status']);
         $ds->getFilters()->addConditionFromString('id', $offerId, '==');
         $ds->dataRead();
         if ($ds->countRows() !== 1) {
@@ -300,13 +309,19 @@ class OfferAiEnrichment extends AbstractAiStep
         $md = 'Ad ' . ($shopOffer['ad_no'] ?? $shopOffer['id']) . ' (' . ($shopOffer['shop__name'] ?? '') . '): ' . ($shopOffer['title'] ?? $shopOffer['url'] ?? '') . "\n\n";
         $md .= $this->buildMarkdownProject($project);
         
-        $md .= "\n## Requirements to fill\n\n| alias | name | type | condition | description |\n|---|---|---|---|---|\n";
+        $md .= "\n## Requirements to fill\n\n"
+            . "Return each requirement with its value, score (0-100 or null if unknown), and an optional important comment. "
+            . "Evaluate the condition: 100 = fulfilled, 0 = definitely not fulfilled, intermediate scores = partial fulfilment. "
+            . "Explain partial/non-fulfilment and uncertainty. Unknown is ranked as 25%, but return null, not 25. "
+            . "Requirements with weight 0 are informational only. User overrides with feedback are authoritative.\n\n"
+            . "| alias | name | type | condition | weight | description |\n|---|---|---|---|---|---|\n";
         foreach ($requirements as $req) {
             $md .= '| ' . implode(' | ', [
                 $req['alias'], 
                 $req['name'], 
                 $req['data_type'], 
                 $req['condition'] ?? '', 
+                $req['weight'],
                 str_replace(["\n", '|'], [' ', '/'], $req['description'] ?? '')
             ]) . " |\n";
         }
@@ -322,7 +337,7 @@ class OfferAiEnrichment extends AbstractAiStep
             }
         }
         
-        $known = json_decode($offer['requirements_json'] ?? '', true) ?: [];
+        $known = $offer['requirement_assessments'] ?? [];
         if (! empty($known)) {
             $md .= "\n## Values already known from other shops listing the same offer\n\n```json\n" . static::encodeJson($known) . "\n```\n";
         }
@@ -338,6 +353,48 @@ class OfferAiEnrichment extends AbstractAiStep
         }
         $md .= "\n### Description\n\n" . trim($shopOffer['description'] ?? '(no description)') . "\n";
         return $md;
+    }
+
+    /**
+     * Persists every requirement, including unknowns, without replacing user overrides.
+     *
+     * @param mixed $offerId
+     * @param array $requirements
+     * @param array $assessments
+     * @param array $values model-enriched values
+     * @param mixed $transaction
+     * @return void
+     */
+    protected function saveRequirementAssessments($offerId, array $requirements, array $assessments, array $values, $transaction) : void
+    {
+        $updates = DataSheetFactory::createFromObjectIdOrAlias($this->getWorkbench(), 'kabachello.Shopper.offer_requirement_score');
+        $creates = $updates->copy();
+        foreach ($requirements as $req) {
+            $assessment = $assessments[$req['alias']] ?? [];
+            if (trim($assessment['feedback'] ?? '') !== '') {
+                continue;
+            }
+            $row = [
+                'offer' => $offerId,
+                'project_requirement' => $req['id'],
+                'value' => RequirementAssessment::stringifyValue($values[$req['alias']] ?? null),
+                'score' => $req['weight'] > 0 ? ($assessment['score'] ?? null) : null,
+                'comment' => $assessment['comment'] ?? null
+            ];
+            if (isset($assessment['id'])) {
+                $row['id'] = $assessment['id'];
+                $row['modified_on'] = $assessment['modified_on'];
+                $updates->addRow($row);
+            } else {
+                $creates->addRow($row);
+            }
+        }
+        if (! $updates->isEmpty()) {
+            $updates->dataUpdate(false, $transaction);
+        }
+        if (! $creates->isEmpty()) {
+            $creates->dataCreate(false, $transaction);
+        }
     }
     
     /**

@@ -63,7 +63,7 @@
         {
             "_EXPORT_SUMMARY": "Offer enrichment v1.0",
             "CREATED_ON": "2026-12-28 13:03:25",
-            "MODIFIED_ON": "2026-12-28 20:52:49",
+            "MODIFIED_ON": "2026-12-30 12:51:37",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "UID": "0x11f2bf4bafc76300bf4b025041000001",
@@ -133,7 +133,7 @@
                         },
                         "requirements": {
                             "type": "array",
-                            "description": "Values of requirements found in the ad",
+                            "description": "One assessment for every project requirement, including unknown and unranked requirements",
                             "items": {
                                 "type": "object",
                                 "properties": {
@@ -149,11 +149,29 @@
                                             "null"
                                         ],
                                         "description": "Value matching the requirement type or null if unknown"
+                                    },
+                                    "score": {
+                                        "type": [
+                                            "number",
+                                            "null"
+                                        ],
+                                        "minimum": 0,
+                                        "maximum": 100,
+                                        "description": "Fulfilment of the condition: 100 fulfilled, 0 definitely not fulfilled, intermediate percentages for partial fulfilment, null if unknown or unranked. Never report the ranking fallback of 25 as an assessment."
+                                    },
+                                    "comment": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "description": "Only important side notes; especially explain partial/non-fulfilment or uncertainty. Null if no important note."
                                     }
                                 },
                                 "required": [
                                     "alias",
-                                    "value"
+                                    "value",
+                                    "score",
+                                    "comment"
                                 ],
                                 "additionalProperties": false
                             }
@@ -248,13 +266,13 @@
                 "## Your tasks",
                 "",
                 "1. **Relevance**: decide if the ad is relevant at all. It must offer the kind of product the user is looking for. Ads for spare parts, accessories, search requests (e.g. \"Suche ...\"), rentals or completely different products are NOT relevant. An ad is still relevant if it does not meet all requirements - the ranking happens later. Explain your decision briefly in `relevance_reasoning`.",
-                "2. **Requirements**: return a value for every requirement you can determine from the ad (title, structured shop data, description) or from reliable knowledge about the exact product model. Use the `alias` of the requirement. Values must match the requirement type:",
+                "2. **Requirements**: return one assessment for EVERY requirement, including unknown and informational requirements. Use its `alias`. Determine the actual value from the ad (title, structured data, description), previous assessments or reliable knowledge about the exact product model. Values must match the requirement type:",
                 "    - `Boolean` - `true` or `false`",
                 "    - `Integer` - whole numbers without units",
                 "    - `Number` - numbers with a dot as decimal separator, without units",
                 "    - `Date` - `YYYY-MM-DD`",
                 "    - `Text` - short text",
-                "   Return `null` if you cannot determine a value - never guess. Do NOT evaluate the conditions - just report the values.",
+                "   Return `null` for unknown values; never guess. Also evaluate its condition in `score`: 100 means fully fulfilled, 0 means definitely not fulfilled. Use intermediate percentages for complex requirements (e.g. only rear parking sensors when front and rear are wanted = 50). Return null for unknown fulfilment and for weight 0 (informational, not ranked). Unknowns are ranked by the application as 25%, but you must return null, NOT a fabricated 25% assessment. Set `comment` only for important side notes, especially partial/non-fulfilment, conflicting evidence and uncertainty. Otherwise return null. Previous assessments with user feedback are authoritative manual overrides: never contradict or replace them. Use known values rather than erasing knowledge when an ad omits a detail.",
                 "3. **Product model**: a product model is defined by manufacturer, model, generation and technical variant (for cars: engine, power and gearbox) - NOT by trim levels, equipment lines or packages (e.g. `Active`, `Allure`, `GT`, `GT Line`, `Crossway`). Ads with different trim levels of the same technical variant belong to the same model.",
                 "    - If the ad matches one of the known product models, return its id in `existing_model_id` - prefer known models over creating new ones.",
                 "    - Otherwise describe the new model: manufacturer, model name (e.g. `5008 II`), suffix with the technical variant only (e.g. `1.2 PureTech 130 EAT8`), model number (for cars `<HSN>/<TSN>` if known) and production years of this model generation.",

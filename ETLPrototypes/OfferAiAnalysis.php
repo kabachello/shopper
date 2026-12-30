@@ -24,7 +24,8 @@ use kabachello\Shopper\Common\ETL\AbstractAiStep;
  * - updated knowledge about the product model (summary, verdict, relevance, risks, notes) if a model is assigned
  * 
  * The offer gets status `50 analysed` and its shop offers `100 processed`. The weighted average of all scores 
- * is available in the `score_avg` attribute of the offer.
+ * is available in `score_criteria`. `score_requirements` ranks fulfilment separately,
+ * and `score_total` combines both with double weight for criteria.
  * 
  * ## Examples
  * 
@@ -137,7 +138,7 @@ class OfferAiAnalysis extends AbstractAiStep
         $offerSheet = DataSheetFactory::createFromObjectIdOrAlias($this->getWorkbench(), 'kabachello.Shopper.offer');
         $offerSheet->getColumns()->addFromSystemAttributes();
         $offerSheet->getColumns()->addMultiple([
-            'project', 'name', 'description', 'price', 'seller_name', 'seller_address', 'status', 'requirements_json',
+            'project', 'name', 'description', 'price', 'seller_name', 'seller_address', 'status',
             'summary', 'risks', 'feedback', 'product_model', 'product_model__label', 'product_model__model_number',
             'product_model__summary', 'product_model__verdict', 'product_model__relevance', 'product_model__risks',
             'product_model__notes', 'product_model__properties_json'
@@ -148,6 +149,7 @@ class OfferAiAnalysis extends AbstractAiStep
             throw new RuntimeException('Offer ' . $offerId . ' not found');
         }
         $offer = $offerSheet->getRow(0);
+        $offer['requirement_assessments'] = $this->readRequirementAssessments($offerId);
         $project = $this->getProject($offer['project']);
         $requirements = $this->getRequirements($offer['project']);
         $criteria = $this->readCriteria($offer['project'], $offerId);
@@ -337,14 +339,19 @@ class OfferAiAnalysis extends AbstractAiStep
             ]) . " |\n";
         }
         
-        $values = json_decode($offer['requirements_json'] ?? '', true) ?: [];
+        $assessments = $offer['requirement_assessments'] ?? [];
         $md .= "\n## Requirements and the values of this offer\n\n"
             . "Weights: 0 = not ranked (informational only - do not take into account when scoring), 1 = low, 2 = medium, 3 = high, 4 = critical.\n\n"
-            . "| requirement | condition | weight | value |\n|---|---|---|---|\n";
+            . "Unknown fulfilment counts as 25% for ranking, not as evidence of fulfilment. User feedback marks authoritative manual overrides.\n\n"
+            . "| requirement | condition | weight | value | fulfilment % | AI comment | user feedback |\n|---|---|---|---|---|---|---|\n";
         foreach ($requirements as $req) {
-            $value = $values[$req['alias']] ?? null;
+            $assessment = $assessments[$req['alias']] ?? [];
+            $value = $assessment['value'] ?? null;
             $md .= '| ' . $req['name'] . ' | ' . ($req['condition'] ?? '') . ' | ' . $req['weight'] . ' | '
-                . ($value === null ? 'unknown' : (is_bool($value) ? ($value ? 'yes' : 'no') : $value)) . " |\n";
+                . str_replace(["\n", '|'], [' ', '/'], $value ?? 'unknown') . ' | '
+                . ($assessment['score'] ?? 'unknown') . ' | '
+                . str_replace(["\n", '|'], [' ', '/'], $assessment['comment'] ?? '') . ' | '
+                . str_replace(["\n", '|'], [' ', '/'], $assessment['feedback'] ?? '') . " |\n";
         }
         
         $md .= "\n## Offer\n\n"

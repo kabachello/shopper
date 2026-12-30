@@ -63,7 +63,7 @@
         {
             "_EXPORT_SUMMARY": "Offer assistant v1.0",
             "CREATED_ON": "2026-12-28 13:25:14",
-            "MODIFIED_ON": "2026-12-28 13:26:13",
+            "MODIFIED_ON": "2026-12-30 12:51:37",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "UID": "0x11f2b9c1bbc7a540b9c1025041000001",
@@ -96,16 +96,19 @@
                                     "attribute_alias": "status"
                                 },
                                 {
-                                    "attribute_alias": "score_avg"
+                                    "attribute_alias": "score_total"
+                                },
+                                {
+                                    "attribute_alias": "score_requirements"
+                                },
+                                {
+                                    "attribute_alias": "score_criteria"
                                 },
                                 {
                                     "attribute_alias": "seller_name"
                                 },
                                 {
                                     "attribute_alias": "seller_address"
-                                },
-                                {
-                                    "attribute_alias": "requirements_json"
                                 },
                                 {
                                     "attribute_alias": "summary"
@@ -149,9 +152,10 @@
                             "",
                             "- Price: [#~data:price#] EUR",
                             "- Status: [#~data:status#]",
-                            "- Overall score: [#~data:score_avg#] %",
+                            "- Total score: [#~data:score_total#] %",
+                            "- Requirements score: [#~data:score_requirements#] %",
+                            "- Criteria score: [#~data:score_criteria#] %",
                             "- Seller: [#~data:seller_name#], [#~data:seller_address#]",
-                            "- Requirement values: `[#~data:requirements_json#]`",
                             "",
                             "### AI summary",
                             "",
@@ -175,6 +179,56 @@
                             "",
                             "Notes: [#~data:product_model__notes#]"
                         ]
+                    },
+                    "requirements": {
+                        "alias": "axenox.GenAI.DataPrintoutConcept",
+                        "data_sheet": {
+                            "object_alias": "kabachello.Shopper.offer_requirement_score",
+                            "filters": {
+                                "operator": "AND",
+                                "conditions": [
+                                    {
+                                        "expression": "offer",
+                                        "comparator": "==",
+                                        "value": "[#~input:id#]"
+                                    }
+                                ]
+                            },
+                            "sorters": [
+                                {
+                                    "attribute_alias": "project_requirement__group",
+                                    "direction": "ASC"
+                                },
+                                {
+                                    "attribute_alias": "project_requirement__sorter",
+                                    "direction": "ASC"
+                                }
+                            ],
+                            "columns": [
+                                {
+                                    "attribute_alias": "project_requirement__name"
+                                },
+                                {
+                                    "attribute_alias": "project_requirement__condition"
+                                },
+                                {
+                                    "attribute_alias": "project_requirement__weight"
+                                },
+                                {
+                                    "attribute_alias": "value"
+                                },
+                                {
+                                    "attribute_alias": "score"
+                                },
+                                {
+                                    "attribute_alias": "comment"
+                                },
+                                {
+                                    "attribute_alias": "feedback"
+                                }
+                            ]
+                        },
+                        "template": "- **[#~data:project_requirement__name#]**: [#~data:value#]; condition: [#~data:project_requirement__condition#]; weight: [#~data:project_requirement__weight#]; fulfilment: [#~data:score#]%; AI note: [#~data:comment#]; user override feedback: [#~data:feedback#]"
                     },
                     "scores": {
                         "alias": "axenox.GenAI.DataPrintoutConcept",
@@ -272,13 +326,17 @@
             "ENABLED_FLAG": 1,
             "INSTRUCTIONS": [
                 "// Multiline text delimited by `\n`",
-                "You are a buying advisor helping a private person to decide about a single offer. Below you find everything known about the offer: the project (what the user is looking for), the offer with its AI analysis, the scores for all criteria, the ads in the shops and the knowledge about the product model.",
+                "You are a buying advisor helping a private person to decide about a single offer. Below you find everything known about the offer: the project (what the user is looking for), the offer with its AI analysis, requirements and their fulfilment, the scores for all criteria, the ads in the shops and the knowledge about the product model.",
                 "",
-                "Answer questions about this offer, compare it with the requirements of the project, point out risks and help the user to decide. If asked, draft messages to the seller with relevant questions - polite, concise and in the language of the shop (German for German shops). Be factual: if something is not known from the data below, say so and suggest asking the seller. Answer in the language of the user.",
+                "Answer questions about this offer, compare it with the requirements of the project, point out risks and help the user to decide. If asked, draft messages to the seller with relevant questions - polite, concise and in the language of the shop (German for German shops). Be factual: if something is not known from the data below, say so and suggest asking the seller. Empty fulfilment is unknown, ranked as 25% rather than proof of fulfilment. Weight 0 is informational only. User override feedback identifies authoritative manually confirmed values and scores. The requirements score is forced to 0 if a critical requirement is definitely unfulfilled. Total = (requirements + 2 x criteria) / 3 when both exist. Answer in the language of the user.",
                 "",
                 "[#offer#]",
                 "",
-                "## Scores",
+                "## Requirements and fulfilment",
+                "",
+                "[#requirements#]",
+                "",
+                "## Criteria scores",
                 "",
                 "[#scores#]",
                 "",

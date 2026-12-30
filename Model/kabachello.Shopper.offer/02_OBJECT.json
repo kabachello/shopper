@@ -87,9 +87,9 @@
         {
             "_EXPORT_SUMMARY": "Offer [kabachello.Shopper.offer]",
             "CREATED_ON": "2026-12-28 10:42:44",
-            "MODIFIED_ON": "2026-12-28 22:13:10",
+            "MODIFIED_ON": "2026-12-30 13:45:23",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
-            "MODIFIED_BY_USER": "0x31000000000000000000000000000000",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "UID": "0x11f2a15608734546a156025041000001",
             "READABLE_FLAG": 1,
             "WRITABLE_FLAG": 1,
@@ -118,7 +118,8 @@
                                         "widgets": [
                                             {
                                                 "attribute_alias": "id",
-                                                "widget_type": "InputHidden"
+                                                "widget_type": "InputHidden",
+                                                "id": "offer_id"
                                             },
                                             {
                                                 "attribute_alias": "name",
@@ -128,7 +129,35 @@
                                                 "attribute_alias": "price"
                                             },
                                             {
-                                                "attribute_alias": "score_avg"
+                                                "widget_type": "DataTable",
+                                                "id": "offer_score_summary",
+                                                "object_alias": "kabachello.Shopper.offer",
+                                                "paginate": false,
+                                                "hide_caption": true,
+                                                "hide_header_toolbar": true,
+                                                "hide_footer": true,
+                                                "height_in_rows": 1,
+                                                "width": "max",
+                                                "filters": [
+                                                    {
+                                                        "attribute_alias": "id",
+                                                        "value": "=offer_id",
+                                                        "hidden": true,
+                                                        "required": true,
+                                                        "comparator": "=="
+                                                    }
+                                                ],
+                                                "columns": [
+                                                    {
+                                                        "attribute_alias": "score_total"
+                                                    },
+                                                    {
+                                                        "attribute_alias": "score_requirements"
+                                                    },
+                                                    {
+                                                        "attribute_alias": "score_criteria"
+                                                    }
+                                                ]
                                             },
                                             {
                                                 "attribute_alias": "product_model"
@@ -199,25 +228,107 @@
                                                 "hide_caption": true
                                             }
                                         ]
-                                    },
-                                    {
-                                        "widget_type": "WidgetGroup",
-                                        "caption": "Requirements",
-                                        "width": "max",
-                                        "columns_in_grid": 4,
-                                        "widgets": [
-                                            {
-                                                "attribute_group_alias": "~CUSTOM~WRITABLE"
-                                            }
-                                        ]
                                     }
                                 ]
                             },
                             {
-                                "caption": "All requirements",
+                                "caption": "Requirements",
                                 "widgets": [
                                     {
-                                        "attribute_group_alias": "~CUSTOM"
+                                        "widget_type": "Message",
+                                        "type": "info",
+                                        "text": "Unknown fulfilment is ranked as 25%. Unranked requirements have no score and do not affect ranking. Override requires feedback and protects your assessment from AI changes."
+                                    },
+                                    {
+                                        "widget_type": "DataTable",
+                                        "id": "offer_requirements_table",
+                                        "object_alias": "kabachello.Shopper.offer_requirement_score",
+                                        "paginate": false,
+                                        "nowrap": false,
+                                        "row_grouper": {
+                                            "group_by_attribute_alias": "project_requirement__group",
+                                            "expand_groups": "all",
+                                            "show_counter": true
+                                        },
+                                        "filters": [
+                                            {
+                                                "attribute_alias": "offer",
+                                                "hidden": true,
+                                                "required": true,
+                                                "comparator": "=="
+                                            }
+                                        ],
+                                        "columns": [
+                                            {
+                                                "attribute_alias": "project_requirement__group",
+                                                "hidden": true
+                                            },
+                                            {
+                                                "attribute_alias": "project_requirement__name",
+                                                "caption": "Requirement"
+                                            },
+                                            {
+                                                "attribute_alias": "project_requirement__condition",
+                                                "caption": "Condition"
+                                            },
+                                            {
+                                                "attribute_alias": "project_requirement__weight",
+                                                "caption": "Weight"
+                                            },
+                                            {
+                                                "attribute_alias": "value"
+                                            },
+                                            {
+                                                "attribute_alias": "fulfilled_flag"
+                                            },
+                                            {
+                                                "attribute_alias": "score",
+                                                "caption": "Fulfilment"
+                                            },
+                                            {
+                                                "attribute_alias": "score_effective",
+                                                "visibility": "optional"
+                                            },
+                                            {
+                                                "attribute_alias": "comment",
+                                                "caption": "AI comment",
+                                                "width_max": "400px"
+                                            },
+                                            {
+                                                "attribute_alias": "overridden_flag"
+                                            },
+                                            {
+                                                "attribute_alias": "feedback",
+                                                "width_max": "400px"
+                                            }
+                                        ],
+                                        "sorters": [
+                                            {
+                                                "attribute_alias": "project_requirement__group",
+                                                "direction": "asc"
+                                            },
+                                            {
+                                                "attribute_alias": "project_requirement__sorter",
+                                                "direction": "asc"
+                                            }
+                                        ],
+                                        "buttons": [
+                                            {
+                                                "caption": "Override",
+                                                "icon": "pencil",
+                                                "bind_to_double_click": true,
+                                                "refresh_widget_ids": [
+                                                    "offer_score_summary",
+                                                    "offer_requirements_table"
+                                                ],
+                                                "action": {
+                                                    "alias": "exface.Core.ShowObjectEditDialog",
+                                                    "save_action": {
+                                                        "alias": "kabachello.Shopper.OverrideRequirementScore"
+                                                    }
+                                                }
+                                            }
+                                        ]
                                     }
                                 ]
                             },

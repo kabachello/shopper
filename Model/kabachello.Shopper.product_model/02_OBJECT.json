@@ -87,7 +87,7 @@
         {
             "_EXPORT_SUMMARY": "Product model [kabachello.Shopper.product_model]",
             "CREATED_ON": "2026-12-28 10:42:41",
-            "MODIFIED_ON": "2026-12-28 13:29:19",
+            "MODIFIED_ON": "2026-12-30 12:50:42",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "UID": "0x11f29f0d066705309f0d025041000001",
@@ -207,7 +207,13 @@
                                                 "attribute_alias": "price"
                                             },
                                             {
-                                                "attribute_alias": "score_avg"
+                                                "attribute_alias": "score_total"
+                                            },
+                                            {
+                                                "attribute_alias": "score_requirements"
+                                            },
+                                            {
+                                                "attribute_alias": "score_criteria"
                                             },
                                             {
                                                 "attribute_alias": "status"
@@ -215,7 +221,7 @@
                                         ],
                                         "sorters": [
                                             {
-                                                "attribute_alias": "score_avg",
+                                                "attribute_alias": "score_total",
                                                 "direction": "desc"
                                             }
                                         ],

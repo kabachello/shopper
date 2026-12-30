@@ -100,22 +100,53 @@
             "PRIORITY": null
         },
         {
-            "_EXPORT_SUMMARY": "Requirements stored in JSON",
+            "_EXPORT_SUMMARY": "Requirement values from assessments",
             "CREATED_ON": "2026-12-28 12:05:37",
-            "MODIFIED_ON": "2026-12-28 12:05:37",
+            "MODIFIED_ON": "2026-12-30 13:20:02",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "UID": "0x11f2979c9c784a42979c025041000001",
-            "BEHAVIOR": "exface/core/Behaviors/CustomAttributesJsonBehavior.php",
+            "BEHAVIOR": "exface/core/Behaviors/CustomAttributesLookupBehavior.php",
             "CONFIG_UXON": {
-                "json_attribute_alias": "requirements_json",
                 "attributes_definition": {
-                    "object_alias": "kabachello.Shopper.project_requirement"
+                    "object_alias": "kabachello.Shopper.project_requirement",
+                    "filters": {
+                        "operator": "AND",
+                        "conditions": [
+                            {
+                                "expression": "data_type",
+                                "comparator": "![",
+                                "value": "Number,Integer"
+                            }
+                        ]
+                    }
+                },
+                "attributes_defaults": {
+                    "data_address": ""
+                },
+                "values_lookup": {
+                    "object_alias": "kabachello.Shopper.offer_requirement_score",
+                    "relation_to_behavior_object": "offer",
+                    "values_content_column": "value",
+                    "values_attribute_alias_column": "project_requirement__attribute_alias",
+                    "multiple_values_expected": false,
+                    "values_data_sheet": {
+                        "filters": {
+                            "operator": "AND",
+                            "conditions": [
+                                {
+                                    "expression": "project_requirement__data_type",
+                                    "comparator": "![",
+                                    "value": "Number,Integer"
+                                }
+                            ]
+                        }
+                    }
                 }
             },
             "OBJECT": "0x11f2a15608734546a156025041000001",
             "APP": "0x11f2aba728baaa4caba7025041000001",
-            "NAME": "Requirements stored in JSON",
+            "NAME": "Requirement values from assessments",
             "DESCRIPTION": "",
             "DISABLED_FLAG": 0,
             "PRIORITY": null
@@ -152,6 +183,74 @@
             "APP": "0x11f2aba728baaa4caba7025041000001",
             "NAME": "AI chat in offer editor",
             "DESCRIPTION": "Adds the offer assistant as sidebar to the offer editor",
+            "DISABLED_FLAG": 0,
+            "PRIORITY": null
+        },
+        {
+            "_EXPORT_SUMMARY": "Initialize requirement assessments",
+            "CREATED_ON": "2026-12-30 12:45:57",
+            "MODIFIED_ON": "2026-12-30 12:45:57",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f288e293c6ad6488e2025041000001",
+            "BEHAVIOR": "kabachello/shopper/Behaviors/OfferRequirementScoresBehavior.php",
+            "CONFIG_UXON": null,
+            "OBJECT": "0x11f2a15608734546a156025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "NAME": "Initialize requirement assessments",
+            "DESCRIPTION": null,
+            "DISABLED_FLAG": 0,
+            "PRIORITY": null
+        },
+        {
+            "_EXPORT_SUMMARY": "Numeric requirement values from assessments",
+            "CREATED_ON": "2026-12-30 13:19:43",
+            "MODIFIED_ON": "2026-12-30 13:19:43",
+            "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "UID": "0x11f2ad9c4b9838faad9c025041000001",
+            "BEHAVIOR": "exface/core/Behaviors/CustomAttributesLookupBehavior.php",
+            "CONFIG_UXON": {
+                "attributes_definition": {
+                    "object_alias": "kabachello.Shopper.project_requirement",
+                    "filters": {
+                        "operator": "AND",
+                        "conditions": [
+                            {
+                                "expression": "data_type",
+                                "comparator": "[",
+                                "value": "Number,Integer"
+                            }
+                        ]
+                    }
+                },
+                "attributes_defaults": {
+                    "data_address": ""
+                },
+                "values_lookup": {
+                    "object_alias": "kabachello.Shopper.offer_requirement_score",
+                    "relation_to_behavior_object": "offer",
+                    "values_content_column": "value_number",
+                    "values_attribute_alias_column": "project_requirement__attribute_alias",
+                    "multiple_values_expected": false,
+                    "values_data_sheet": {
+                        "filters": {
+                            "operator": "AND",
+                            "conditions": [
+                                {
+                                    "expression": "project_requirement__data_type",
+                                    "comparator": "[",
+                                    "value": "Number,Integer"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "OBJECT": "0x11f2a15608734546a156025041000001",
+            "APP": "0x11f2aba728baaa4caba7025041000001",
+            "NAME": "Numeric requirement values from assessments",
+            "DESCRIPTION": null,
             "DISABLED_FLAG": 0,
             "PRIORITY": null
         }

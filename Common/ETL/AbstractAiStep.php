@@ -108,13 +108,29 @@ abstract class AbstractAiStep extends AbstractShopperStep
     {
         if (! array_key_exists($projectId, $this->requirementsCache)) {
             $ds = DataSheetFactory::createFromObjectIdOrAlias($this->getWorkbench(), 'kabachello.Shopper.project_requirement');
-            $ds->getColumns()->addMultiple(['alias', 'name', 'description', 'data_type', 'condition', 'weight', 'model_property_flag']);
+            $ds->getColumns()->addMultiple(['id', 'alias', 'name', 'description', 'data_type', 'condition', 'weight', 'group', 'model_property_flag']);
             $ds->getFilters()->addConditionFromString('project', $projectId, '==');
             $ds->getSorters()->addFromString('sorter', 'ASC');
             $ds->dataRead();
             $this->requirementsCache[$projectId] = $ds->getRows();
         }
         return $this->requirementsCache[$projectId];
+    }
+
+    /**
+     * Reads requirement assessments keyed by requirement alias, including manual feedback.
+     *
+     * @param mixed $offerId
+     * @return array<string, array>
+     */
+    protected function readRequirementAssessments($offerId) : array
+    {
+        $ds = DataSheetFactory::createFromObjectIdOrAlias($this->getWorkbench(), 'kabachello.Shopper.offer_requirement_score');
+        $ds->getColumns()->addFromSystemAttributes();
+        $ds->getColumns()->addMultiple(['project_requirement', 'project_requirement__alias', 'value', 'score', 'comment', 'feedback']);
+        $ds->getFilters()->addConditionFromString('offer', $offerId, '==');
+        $ds->dataRead();
+        return array_column($ds->getRows(), null, 'project_requirement__alias');
     }
     
     /**
@@ -134,6 +150,9 @@ abstract class AbstractAiStep extends AbstractShopperStep
     
     /**
      * Casts a value returned by the AI to the type of a requirement - returns NULL for empty/unknown values
+     *
+     * Numeric strings use a decimal point; localized free text may include units
+     * or German separators, such as `78.000 km` or `1.234,5`.
      * 
      * @param string|null $dataType type model key of the requirement: `Text`, `Number`, `Integer`, `Boolean`, etc.
      * @param mixed $value
@@ -166,7 +185,7 @@ abstract class AbstractAiStep extends AbstractShopperStep
                 return BooleanDataType::cast($value);
             case 'Integer':
             case 'Number':
-                if (is_string($value)) {
+                if (is_string($value) && ! is_numeric($value)) {
                     $value = static::findNumberInText($value);
                 }
                 if (! is_numeric($value)) {
