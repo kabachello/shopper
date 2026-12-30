@@ -2,7 +2,7 @@
     "uid": "0x11f2a45a7b7da47aa45a025041000001",
     "alias_with_namespace": "kabachello.shopper.offers",
     "menu_parent_page_selector": "0xf830f1cbba2c11e7895fe4b318306b9a",
-    "menu_index": 100,
+    "menu_index": 23,
     "menu_visible": true,
     "name": "Shopper",
     "description": "Best buying opportunities found and analysed by AI",
@@ -10,8 +10,8 @@
     "replaces_page_selector": null,
     "created_by_user_selector": "0x11eba2828d04fc0aa282025041000001",
     "created_on": "2026-12-28 13:30:36",
-    "modified_by_user_selector": "0x11eba2828d04fc0aa282025041000001",
-    "modified_on": "2026-12-28 13:30:36",
+    "modified_by_user_selector": "0x31000000000000000000000000000000",
+    "modified_on": "2026-12-28 21:38:15",
     "icon": "shopping-cart",
     "contents": {
         "widget_type": "SplitHorizontal",
@@ -41,46 +41,40 @@
                             {
                                 "attribute_alias": "status",
                                 "comparator": "[",
-                                "value": "10,50",
-                                "input_widget": {
-                                    "widget_type": "InputSelect",
-                                    "multi_select": true
-                                }
+                                "value": "10,50"
                             },
                             {
                                 "attribute_alias": "name"
                             },
                             {
                                 "attribute_alias": "price",
-                                "comparator": "<="
+                                "widget_type": "RangeFilter"
                             },
                             {
                                 "attribute_alias": "score_avg",
-                                "comparator": ">="
+                                "widget_type": "RangeFilter"
                             }
                         ],
                         "columns": [
                             {
                                 "attribute_alias": "image_url",
-                                "caption": "Image"
+                                "caption": "Image",
+                                "cell_widget": {
+                                    "widget_type": "Image",
+                                    "height": "40px"
+                                }
                             },
                             {
                                 "attribute_alias": "name"
                             },
                             {
+                                "attribute_alias": "city"
+                            },
+                            {
                                 "attribute_alias": "price"
                             },
                             {
-                                "attribute_alias": "score_avg",
-                                "cell_widget": {
-                                    "widget_type": "ProgressBar",
-                                    "color_scale": {
-                                        "0": "red",
-                                        "50": "yellow",
-                                        "70": "lightgreen",
-                                        "85": "green"
-                                    }
-                                }
+                                "attribute_alias": "score_avg"
                             },
                             {
                                 "attribute_group_alias": "kabachello.Shopper.list_attributes"
@@ -137,11 +131,9 @@
                                 }
                             },
                             {
-                                "caption": "Check offers now",
-                                "icon": "refresh",
                                 "action": {
-                                    "alias": "axenox.ETL.RunETLFlow",
-                                    "flow_alias": "offers"
+                                    "alias": "kabachello.Shopper.CheckOffersNow",
+                                    "object_alias": "kabachello.Shopper.offer"
                                 }
                             }
                         ]

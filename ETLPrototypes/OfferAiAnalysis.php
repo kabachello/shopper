@@ -322,7 +322,9 @@ class OfferAiAnalysis extends AbstractAiStep
         $md = 'Analysis of offer ' . $offer['id'] . ': ' . $offer['name'] . "\n\n";
         $md .= $this->buildMarkdownProject($project);
         
-        $md .= "\n## Criteria to score\n\n| criteria_id | name | weight (1-4) | description | previous score | user feedback |\n|---|---|---|---|---|---|\n";
+        $md .= "\n## Criteria to score\n\n"
+            . "Weights: 0 = not ranked, 1 = low, 2 = medium, 3 = high, 4 = critical.\n\n"
+            . "| criteria_id | name | weight | description | previous score | user feedback |\n|---|---|---|---|---|---|\n";
         foreach ($criteria as $id => $crit) {
             $prev = $crit['score_row'];
             $md .= '| ' . implode(' | ', [
@@ -336,7 +338,9 @@ class OfferAiAnalysis extends AbstractAiStep
         }
         
         $values = json_decode($offer['requirements_json'] ?? '', true) ?: [];
-        $md .= "\n## Requirements and the values of this offer\n\n| requirement | condition | weight (1-4) | value |\n|---|---|---|---|\n";
+        $md .= "\n## Requirements and the values of this offer\n\n"
+            . "Weights: 0 = not ranked (informational only - do not take into account when scoring), 1 = low, 2 = medium, 3 = high, 4 = critical.\n\n"
+            . "| requirement | condition | weight | value |\n|---|---|---|---|\n";
         foreach ($requirements as $req) {
             $value = $values[$req['alias']] ?? null;
             $md .= '| ' . $req['name'] . ' | ' . ($req['condition'] ?? '') . ' | ' . $req['weight'] . ' | '

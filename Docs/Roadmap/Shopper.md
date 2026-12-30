@@ -47,11 +47,12 @@ Table `project_requirement`:
 
 - project_id
 - name
+- name_short - abbreviation of the generated attribute (e.g. for narrow column headers). The name is used if empty.
 - description
 - alias - name of the JSON property to save the value in offers `requirements_json`
 - data_type - alias of the type model (see definition behavior)
 - condition - e.g. `== 1`,  `= black`, `> 4,6` - requirement is met. If not specified, the requirement will not be part of the ranking
-- weight - to indicate the importance of a requirement. 
+- weight - to indicate the importance of a requirement: `0` not ranked (informational only - e.g. HSN/TSN), `1` low ... `4` critical. 
 - sorter - int to order the attributes when used in `~CUSTOM` attribute group. Use `OrderingBehavior` to populate this attribute automatcially.
 - attribute_groups - comma separated list of group aliases. 
 - model_property (bool) - set true to create a product model property from this requirement. 
@@ -83,6 +84,9 @@ Rating criteria for this project. Criteria are evaluated per offer. The score is
 Criteria a weighted. Some are more important then others. 
 
 The weighted average of all criteria results in the offer score. 
+
+Deleting a criterion also deletes its dependent offer scores. Custom score
+lookups exclude legacy scores whose criterion no longer exists.
 
 - project_id
 - name
@@ -178,6 +182,7 @@ Offer sources are mirrored into shop offers add the combined into a unified offe
 - product_model_id
 - seller_name
 - seller_address
+- city - city where the offer is located
 - price
 - status
 - requirements_json

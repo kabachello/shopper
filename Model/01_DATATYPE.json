@@ -94,9 +94,9 @@
         {
             "_EXPORT_SUMMARY": "Offer status",
             "CREATED_ON": "2026-12-28 11:50:09",
-            "MODIFIED_ON": "2026-12-28 12:07:28",
+            "MODIFIED_ON": "2026-12-28 16:52:07",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
-            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x31000000000000000000000000000000",
             "UID": "0x11f28e2a734511668e2a025041000001",
             "APP": "0x11f2aba728baaa4caba7025041000001",
             "NAME": "Offer status",
@@ -112,27 +112,30 @@
             },
             "VALIDATION_ERROR": null,
             "DEFAULT_DISPLAY_UXON": null,
-            "DEFAULT_EDITOR_UXON": null,
+            "DEFAULT_EDITOR_UXON": {
+                "widget_type": "InputSelect"
+            },
             "ALIAS": "OfferStatus",
             "SHORT_DESCRIPTION": "Status of a combined offer"
         },
         {
             "_EXPORT_SUMMARY": "Weight",
             "CREATED_ON": "2026-12-28 11:50:09",
-            "MODIFIED_ON": "2026-12-28 12:07:28",
+            "MODIFIED_ON": "2026-12-28 16:48:52",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
-            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x31000000000000000000000000000000",
             "UID": "0x11f2a1ec73456e5ea1ec025041000001",
             "APP": "0x11f2aba728baaa4caba7025041000001",
             "NAME": "Weight",
             "PROTOTYPE": "exface/core/DataTypes/NumberEnumDataType.php",
             "CONFIG_UXON": {
-                "values": {
-                    "1": "Low",
-                    "2": "Medium",
-                    "3": "High",
-                    "4": "Critical"
-                }
+                "values": [
+                    "No ranking",
+                    "Low",
+                    "Medium",
+                    "High",
+                    "Critical"
+                ]
             },
             "VALIDATION_ERROR": null,
             "DEFAULT_DISPLAY_UXON": null,

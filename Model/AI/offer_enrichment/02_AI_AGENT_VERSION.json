@@ -63,7 +63,7 @@
         {
             "_EXPORT_SUMMARY": "Offer enrichment v1.0",
             "CREATED_ON": "2026-12-28 13:03:25",
-            "MODIFIED_ON": "2026-12-28 13:36:20",
+            "MODIFIED_ON": "2026-12-28 20:52:49",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "UID": "0x11f2bf4bafc76300bf4b025041000001",
@@ -113,13 +113,21 @@
                                         "null"
                                     ],
                                     "description": "Address or location of the seller"
+                                },
+                                "city": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "description": "City of the seller or item location, extracted from the seller address or ad metadata/description, without postal code or street (max. 100 characters). Return null if unknown; never guess."
                                 }
                             },
                             "required": [
                                 "title",
                                 "price",
                                 "seller_name",
-                                "seller_address"
+                                "seller_address",
+                                "city"
                             ],
                             "additionalProperties": false
                         },
@@ -251,6 +259,7 @@
                 "    - If the ad matches one of the known product models, return its id in `existing_model_id` - prefer known models over creating new ones.",
                 "    - Otherwise describe the new model: manufacturer, model name (e.g. `5008 II`), suffix with the technical variant only (e.g. `1.2 PureTech 130 EAT8`), model number (for cars `<HSN>/<TSN>` if known) and production years of this model generation.",
                 "    - Return `null` for `product_model` if the ad does not contain enough information to identify a model.",
+                "4. **City**: return the city of the seller or item location in `ad.city`, using the seller address, structured shop data or ad description. Return only the city name (max. 100 characters), without postal code or street. Return `null` if unknown; never guess.",
                 "",
                 "Write all texts in the language given in the project."
             ]

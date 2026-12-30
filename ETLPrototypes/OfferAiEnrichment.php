@@ -24,6 +24,7 @@ use kabachello\Shopper\Common\OfferSources\AbstractOfferSource;
  * are excluded from the analysis step
  * - general data of the ad (title, price, seller) - only used to fill empty fields of the shop offer and the
  * offer, which is important for manually entered ads
+ * - the city from the seller address or ad data - saved directly on the offer only if its city is empty
  * - values for all requirements it can find - they are saved in `requirements_json` of the offer
  * - the product model: either an existing one or the data for a new one, which is then created automatically
  * (including the manufacturer if needed)
@@ -215,6 +216,10 @@ class OfferAiEnrichment extends AbstractAiStep
                     $offerRow[$col] = $adValues[$col];
                 }
             }
+            $city = AbstractOfferSource::normalizeText($ad['city'] ?? '');
+            if ($city !== '' && ($offer['city'] ?? '') === '') {
+                $offerRow['city'] = mb_substr($city, 0, 100);
+            }
             $update = DataSheetFactory::createFromObjectIdOrAlias($this->getWorkbench(), 'kabachello.Shopper.offer');
             $update->getColumns()->addFromSystemAttributes();
             $update->addRow($offerRow);
@@ -253,7 +258,7 @@ class OfferAiEnrichment extends AbstractAiStep
     {
         $ds = DataSheetFactory::createFromObjectIdOrAlias($this->getWorkbench(), 'kabachello.Shopper.offer');
         $ds->getColumns()->addFromSystemAttributes();
-        $ds->getColumns()->addMultiple(['name', 'price', 'seller_name', 'seller_address', 'requirements_json', 'product_model', 'status']);
+        $ds->getColumns()->addMultiple(['name', 'price', 'seller_name', 'seller_address', 'city', 'requirements_json', 'product_model', 'status']);
         $ds->getFilters()->addConditionFromString('id', $offerId, '==');
         $ds->dataRead();
         if ($ds->countRows() !== 1) {

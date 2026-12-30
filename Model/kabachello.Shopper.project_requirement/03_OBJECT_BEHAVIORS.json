@@ -63,7 +63,7 @@
         {
             "_EXPORT_SUMMARY": "Requirements as custom attributes",
             "CREATED_ON": "2026-12-28 12:05:37",
-            "MODIFIED_ON": "2026-12-28 12:05:37",
+            "MODIFIED_ON": "2026-12-28 17:04:18",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "UID": "0x11f284359c781ad68435025041000001",
@@ -75,6 +75,9 @@
                 "hint_attribute": "description",
                 "type_attribute": "data_type",
                 "groups_attribute": "attribute_groups",
+                "attribute_defaults": {
+                    "abbreviation": "[#=IfNull(name_short, name)#]"
+                },
                 "sorters": [
                     {
                         "attribute_alias": "project",

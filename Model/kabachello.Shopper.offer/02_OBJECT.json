@@ -87,14 +87,14 @@
         {
             "_EXPORT_SUMMARY": "Offer [kabachello.Shopper.offer]",
             "CREATED_ON": "2026-12-28 10:42:44",
-            "MODIFIED_ON": "2026-12-28 13:32:55",
+            "MODIFIED_ON": "2026-12-28 22:13:10",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
-            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x31000000000000000000000000000000",
             "UID": "0x11f2a15608734546a156025041000001",
             "READABLE_FLAG": 1,
             "WRITABLE_FLAG": 1,
-            "COMMENTS": null,
-            "DOCS": null,
+            "COMMENTS": "",
+            "DOCS": "",
             "NAME": "Offer",
             "INHERIT_DATA_SOURCE_BASE_OBJECT": 1,
             "DATA_SOURCE": "0x11f2b028522f2dfab028025041000001",
@@ -125,80 +125,104 @@
                                                 "width": "max"
                                             },
                                             {
-                                                "attribute_alias": "project"
-                                            },
-                                            {
-                                                "attribute_alias": "status"
-                                            },
-                                            {
                                                 "attribute_alias": "price"
                                             },
                                             {
-                                                "attribute_alias": "score_avg",
-                                                "widget_type": "ProgressBar",
-                                                "color_scale": {
-                                                    "0": "red",
-                                                    "50": "yellow",
-                                                    "70": "lightgreen",
-                                                    "85": "green"
-                                                }
+                                                "attribute_alias": "score_avg"
                                             },
                                             {
                                                 "attribute_alias": "product_model"
                                             },
                                             {
-                                                "attribute_alias": "seller_name"
+                                                "widget_type": "InlineGroup",
+                                                "caption": "City, seller",
+                                                "widgets": [
+                                                    {
+                                                        "attribute_alias": "city"
+                                                    },
+                                                    {
+                                                        "attribute_alias": "seller_name"
+                                                    }
+                                                ]
                                             },
                                             {
                                                 "attribute_alias": "seller_address"
-                                            },
-                                            {
-                                                "attribute_alias": "feedback",
-                                                "width": "max",
-                                                "height": 3
                                             }
                                         ]
                                     },
                                     {
                                         "widget_type": "WidgetGroup",
-                                        "caption": "Requirements",
+                                        "caption": "Feedback",
                                         "widgets": [
                                             {
-                                                "attribute_group_alias": "~CUSTOM~WRITABLE"
+                                                "attribute_alias": "feedback",
+                                                "width": "max",
+                                                "height": 6,
+                                                "hide_caption": true
                                             }
                                         ]
+                                    },
+                                    {
+                                        "widget_type": "ImageGallery",
+                                        "caption": "Images",
+                                        "width": "100%",
+                                        "object_alias": "kabachello.Shopper.offer_image",
+                                        "image_url_attribute_alias": "image_url",
+                                        "thumbnail_url_attribute_alias": "image_url"
                                     },
                                     {
                                         "widget_type": "WidgetGroup",
                                         "caption": "AI analysis",
+                                        "height": 10,
                                         "widgets": [
                                             {
                                                 "attribute_alias": "summary",
                                                 "widget_type": "Markdown",
-                                                "width": "max"
+                                                "hide_caption": true
                                             },
                                             {
                                                 "attribute_alias": "risks",
                                                 "widget_type": "Markdown",
-                                                "width": "max"
+                                                "hide_caption": true
                                             }
                                         ]
                                     },
                                     {
                                         "widget_type": "WidgetGroup",
                                         "caption": "Description",
+                                        "height": 10,
                                         "widgets": [
                                             {
                                                 "attribute_alias": "description",
+                                                "widget_type": "Markdown",
                                                 "width": "max",
-                                                "height": 10
+                                                "hide_caption": true
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "widget_type": "WidgetGroup",
+                                        "caption": "Requirements",
+                                        "width": "max",
+                                        "columns_in_grid": 4,
+                                        "widgets": [
+                                            {
+                                                "attribute_group_alias": "~CUSTOM~WRITABLE"
                                             }
                                         ]
                                     }
                                 ]
                             },
                             {
-                                "caption": "Scores",
+                                "caption": "All requirements",
+                                "widgets": [
+                                    {
+                                        "attribute_group_alias": "~CUSTOM"
+                                    }
+                                ]
+                            },
+                            {
+                                "caption": "Criteria scores",
                                 "widgets": [
                                     {
                                         "widget_type": "DataTable",
@@ -312,6 +336,9 @@
                                                     "url": "[#url#]",
                                                     "open_in_new_window": true
                                                 }
+                                            },
+                                            {
+                                                "action_alias": "kabachello.Shopper.ProcessAgain"
                                             }
                                         ]
                                     }

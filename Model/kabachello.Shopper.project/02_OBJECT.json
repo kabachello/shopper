@@ -87,14 +87,14 @@
         {
             "_EXPORT_SUMMARY": "Project [kabachello.Shopper.project]",
             "CREATED_ON": "2026-12-28 10:42:25",
-            "MODIFIED_ON": "2026-12-28 13:29:19",
+            "MODIFIED_ON": "2026-12-28 21:05:35",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
-            "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
+            "MODIFIED_BY_USER": "0x31000000000000000000000000000000",
             "UID": "0x11f2b6cffcf5d170b6cf025041000001",
             "READABLE_FLAG": 1,
             "WRITABLE_FLAG": 1,
-            "COMMENTS": null,
-            "DOCS": null,
+            "COMMENTS": "",
+            "DOCS": "",
             "NAME": "Project",
             "INHERIT_DATA_SOURCE_BASE_OBJECT": 1,
             "DATA_SOURCE": "0x11f2b028522f2dfab028025041000001",
@@ -158,6 +158,9 @@
                                                 "attribute_alias": "name"
                                             },
                                             {
+                                                "attribute_alias": "name_short"
+                                            },
+                                            {
                                                 "attribute_alias": "alias"
                                             },
                                             {
@@ -199,6 +202,20 @@
                                             {
                                                 "action_alias": "exface.Core.ShowObjectEditDialog",
                                                 "bind_to_double_click": true
+                                            },
+                                            {
+                                                "action_alias": "kabachello.Shopper.ProjectRequirementsQuickEditDialog",
+                                                "input_widget_id": "project_id_field",
+                                                "disabled_if": {
+                                                    "operator": "AND",
+                                                    "conditions": [
+                                                        {
+                                                            "value_left": "=project_id_field",
+                                                            "comparator": "==",
+                                                            "value_right": ""
+                                                        }
+                                                    ]
+                                                }
                                             },
                                             {
                                                 "action_alias": "exface.Core.ShowObjectCopyDialog"
@@ -295,7 +312,7 @@
                                                 "attribute_alias": "shop__LABEL"
                                             },
                                             {
-                                                "attribute_alias": "prototype_path"
+                                                "attribute_alias": "prototype"
                                             }
                                         ],
                                         "buttons": [

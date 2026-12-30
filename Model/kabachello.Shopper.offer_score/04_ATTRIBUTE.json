@@ -385,7 +385,7 @@
         {
             "_EXPORT_SUMMARY": "Criteria [criteria]",
             "CREATED_ON": "2026-12-28 10:44:31",
-            "MODIFIED_ON": "2026-12-28 12:00:53",
+            "MODIFIED_ON": "2026-12-28 20:22:56",
             "CREATED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "MODIFIED_BY_USER": "0x11eba2828d04fc0aa282025041000001",
             "UID": "0x11f2b3764830cd5cb376025041000001",
@@ -399,7 +399,7 @@
             "SYSTEMFLAG": 0,
             "DEFAULT_EDITOR_UXON": null,
             "COPY_WITH_RELATED_OBJECT": null,
-            "DELETE_WITH_RELATED_OBJECT": null,
+            "DELETE_WITH_RELATED_OBJECT": 1,
             "DEFAULT_DISPLAY_UXON": null,
             "COMMENTS": null,
             "NAME": "Criteria",

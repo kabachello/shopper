@@ -39,6 +39,25 @@ The default editor of `kabachello.Shopper.offer` with columns and sorters over `
 
 ## Platform core
 
+### Shopper tables use MyISAM on this installation
+
+The local `project_criteria` and `offer_score` tables are MyISAM tables, so the
+foreign keys declared in InitDB are not enforced and transactions cannot roll
+back their writes. Deleting criterion 3 left 26 orphaned scores, causing offer
+editor error `FEC1E155`. The score lookup now excludes deleted criteria, and
+the score-to-criterion relation has application-level cascading deletion.
+Converting existing tables to a transactional engine needs a separate migration
+and integrity checks; do not rely on transaction rollback for live-data tests.
+
+During verification, a temporary criterion create failed after OrderingBehavior
+added existing rows to its input sheet. Cleanup incorrectly reused that mutated
+sheet and deleted the three existing criteria and their 78 scores. With user
+approval, criterion definitions were recovered from logs and score values and
+reasonings from saved original AI responses, retaining their IDs. All 104 scores
+were checked against those responses; the 26 unaffected records were unchanged.
+Audit timestamps of recreated records were regenerated. Recovery files remain
+in the session workspace.
+
 ### Base object behaviors created in app `exface.Core`
 
 The behaviors generated for the data source base object `kabachello.Shopper.shopper_base` ("Optimistic locking" TimeStampingBehavior and "Object info" GlobalActionsBehavior) were saved with `APP` = `exface.Core` instead of `kabachello.Shopper`. They would not be exported with the app. Fixed manually for this app.
@@ -54,3 +73,7 @@ Reading the data of the `exface.Core.WIDGET_SETUP` table inside the `DataTableCo
 ### Installation without `DEFAULT_LLM_CONNECTION`
 
 AI agents shipped without a connection (as recommended for apps) fail with `No connection found for agent ...` if the installation has no `DEFAULT_LLM_CONNECTION` in `config/axenox.GenAI.config.json`. Locally set to `chatgpt_default`. Installation docs of apps with agents should mention this.
+
+### SQL data addresses starting with `CASE` are not recognized as SQL
+
+The data address `CASE WHEN [#~alias#].sent_on IS NULL THEN 0 ELSE 1 END` was not treated as custom SQL by the MySQL query builder: the `[#~alias#]` placeholder remained unreplaced and the query failed with a syntax error (Log ID `C4A52B0B`). Wrapping it in parentheses fixed it. Either the builder should detect `CASE` expressions or the model editor should warn about unresolved placeholders.
