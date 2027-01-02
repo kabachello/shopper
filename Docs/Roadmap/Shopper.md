@@ -188,6 +188,33 @@ Different revisions do not merge, even with the same model number or an explicit
 model ID. A known revision does not match an unknown one. Existing models keep an empty
 revision until identified; no revision is inferred from old production-year ranges.
 
+#### Web research and shared knowledge
+
+The offer enrichment, offer analysis and offer chat agents use the installed
+`exface.UrlDataConnector.WebSearch` skill (`web_search` and `web_browse`).
+The skill's owning app must be installed; Shopper exports the skill assignments,
+not a copy of the external skill.
+
+Offer analysis researches gaps in reliability, typical failures, maintenance and
+recalls for the exact model, revision and technical variant. Its existing
+`product_model` response updates the shared summary, risks and notes, preserving
+useful knowledge and adding source links, applicability and research dates.
+Project-specific suitability stays in verdict and relevance. Individual defects
+and seller claims must not become general model facts.
+
+Enrichment reads the current project's model knowledge through the
+`product_model_knowledge` concept. It reuses applicable facts for identification
+and model-property requirements, and researches unresolved specifications when
+needed. Optional equipment and individual condition still need offer-specific
+evidence. Chat consults the assigned model's knowledge and can research follow-up
+questions, but does not write model notes or scores; persistent research updates
+are handled by offer analysis.
+
+Agents prefer authoritative sources, distinguish model risks from confirmed
+defects, and report unsuccessful research explicitly. Web queries contain only
+public product identity and technical terms, never private project information,
+seller details or user feedback.
+
 Example properties:
 
 - Cars (properties in German)
